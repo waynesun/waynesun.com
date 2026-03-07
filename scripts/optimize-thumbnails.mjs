@@ -3,8 +3,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const srcDir = path.join(rootDir, 'assets');
-const outDir = path.join(srcDir, 'optimized');
+const srcDir = path.join(rootDir, 'assets', 'src');
+const outDir = path.join(rootDir, 'assets', 'optimized');
 
 const widths = [760, 1520];
 const avifQuality = 50;
