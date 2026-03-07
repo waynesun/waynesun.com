@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "check:color-literals": "./scripts/check-color-literals.sh"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
+}

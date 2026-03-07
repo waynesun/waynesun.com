@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wayne Sun Portfolio</title>
+    <meta
+      name="description"
+      content="Wayne Sun portfolio featuring product design work, systems, and shipped projects."
+    />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Fragment+Mono:ital@0;1&family=Young+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="./assets/optimized/01-760.jpg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top-nav" data-node-id="1:342">
+      <div class="top-nav-inner" data-node-id="1:348">
+        <div class="profile-avatar-shell nav-avatar-shell">
+          <img
+            src="./avatar.png"
+            srcset="./avatar.png 1x, ./avatar2x.png 2x, ./avatar3x.png 3x"
+            alt="Wayne Sun"
+            width="48"
+            height="48"
+            decoding="async"
+            fetchpriority="high"
+            class="profile-avatar"
+            data-node-id="1:343"
+          />
+        </div>
+        <div class="top-nav-copy">
+          <div class="nav-status-shell state-expanded" id="navSwap">
+            <div class="nav-swap-layer nav-layer-text">
+              <div class="nav-status-block">
+                <p class="nav-role">Product Designer</p>
+                <p class="nav-status" id="time-pair">NYC ► LOC --:-- --</p>
+              </div>
+            </div>
+            <div class="nav-swap-layer nav-layer-button">
+              <button class="nav-swap-button" id="navBackButton" type="button" aria-label="Back to top">↑</button>
+            </div>
+            <button
+              class="nav-company-dropdown"
+              id="navCompanyDropdown"
+              type="button"
+              aria-label="Current company section"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="navCompanyMenu"
+            >
+              <span class="nav-company-icon-shell" aria-hidden="true">
+                <img
+                  id="navCompanyIcon"
+                  class="nav-company-icon"
+                  src="./assets/sm/ico-figma-sm.png"
+                  alt=""
+                  width="24"
+                  height="24"
+                  decoding="async"
+                />
+              </span>
+            <span class="nav-company-label" id="navCompanyLabel">
+              <span class="nav-company-label-text" id="navCompanyLabelText">Figma</span>
+            </span>
+              <span class="nav-company-caret" aria-hidden="true">
+                <img
+                  src="./assets/ico-chevron-drown.svg"
+                  alt=""
+                  class="nav-company-caret-icon"
+                  width="24"
+                  height="24"
+                  decoding="async"
+                />
+              </span>
+            </button>
+            <div class="nav-company-menu" id="navCompanyMenu" role="menu" hidden>
+              <button class="nav-company-menu-item" type="button" role="menuitem" data-nav-action="figma">
+                <img
+                  class="nav-company-menu-item-icon"
+                  src="./assets/sm/ico-figma-sm.png"
+                  alt=""
+                  width="22"
+                  height="22"
+                  decoding="async"
+                />
+                <span class="nav-company-menu-item-label">Figma</span>
+              </button>
+              <button class="nav-company-menu-item" type="button" role="menuitem" data-nav-action="nothing">
+                <img
+                  class="nav-company-menu-item-icon"
+                  src="./assets/sm/ico-nothing-sm.png"
+                  alt=""
+                  width="22"
+                  height="22"
+                  decoding="async"
+                />
+                <span class="nav-company-menu-item-label">nothing</span>
+              </button>
+              <button class="nav-company-menu-item" type="button" role="menuitem" data-nav-action="microsoft">
+                <img
+                  class="nav-company-menu-item-icon"
+                  src="./assets/sm/ico-microsoft-sm.png"
+                  alt=""
+                  width="22"
+                  height="22"
+                  decoding="async"
+                />
+                <span class="nav-company-menu-item-label">Microsoft</span>
+              </button>
+              <button class="nav-company-menu-item" type="button" role="menuitem" data-nav-action="blue-apron">
+                <img
+                  class="nav-company-menu-item-icon"
+                  src="./assets/sm/ico-blueapron-sm.png"
+                  alt=""
+                  width="22"
+                  height="22"
+                  decoding="async"
+                />
+                <span class="nav-company-menu-item-label">Blue Apron</span>
+              </button>
+              <button class="nav-company-menu-item" type="button" role="menuitem" data-nav-action="nike">
+                <img
+                  class="nav-company-menu-item-icon"
+                  src="./assets/sm/ico-nike-sm.png"
+                  alt=""
+                  width="22"
+                  height="22"
+                  decoding="async"
+                />
+                <span class="nav-company-menu-item-label">R/GA Nike</span>
+              </button>
+              <button class="nav-company-menu-item" type="button" role="menuitem" data-nav-action="etc-bio">
+                <img
+                  class="nav-company-menu-item-icon"
+                  src="./assets/sm/ico-etc-sm.png"
+                  alt=""
+                  width="24"
+                  height="24"
+                  decoding="async"
+                />
+                <span class="nav-company-menu-item-label">etc &amp; bio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-video-stage" aria-hidden="true">
+      <video
+        id="heroVideo"
+        class="hero-video-media"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline="true"
+        preload="none"
+        poster="./assets/optimized/01-760.jpg"
+      >
+        <source
+          src="./headermv_full_mobile_h264_1080p.mp4"
+          type="video/mp4"
+        />
+        <source
+          src="./headermv_full_mobile_h265_visually_lossless.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div class="hero-video-overlay"></div>
+    </section>
+
+    <div class="scroll-prompt" role="status" aria-label="Scroll prompt" data-node-id="156:16">
+      <div class="scroll-prompt-copy">
+        <span
+          class="scroll-prompt-copy-presence"
+          data-text="Wayne is typing..."
+          aria-hidden="true"
+          >Wayne is typing...</span
+        >
+        <span class="scroll-prompt-copy-message"
+          >Hi! 👋
+          <span
+            class="scroll-prompt-copy-text"
+            >I’m currently a Staff Product Designer at Figma. I love creating products and
+            building systems that power them: from consumer apps to design languages. I also enjoy
+            building thoughtful brands with care.</span
+          ></span
+        >
+      </div>
+      <div class="scroll-prompt-rail">
+        <span class="scroll-prompt-arrow" aria-hidden="true">↓</span>
+        <span class="scroll-prompt-label-en">SCROLL TO SEE MORE</span>
+        <span class="scroll-prompt-arrow scroll-prompt-arrow-right" aria-hidden="true">↓</span>
+      </div>
+    </div>
+
+    <main class="page" data-node-id="1:3">
+      <h1 class="sr-only">Wayne Sun Portfolio</h1>
+      <div class="hero-video-spacer" aria-hidden="true"></div>
+      <section class="content" data-node-id="1:12">
+        <section class="projects" data-node-id="1:69">
+          <section class="project-company" data-company="figma">
+            <header class="project-company-header" aria-label="Figma case studies">
+              <div class="project-company-header-main">
+                <div class="project-company-header-left">
+                  <span class="project-company-icon-shell" aria-hidden="true">
+                    <img
+                      src="./assets/company-icons/figma-40.png"
+                      srcset="./assets/company-icons/figma-40.png 1x, ./assets/company-icons/figma-80.png 2x"
+                      alt=""
+                      class="project-company-icon"
+                      width="40"
+                      height="40"
+                      decoding="async"
+                    />
+                  </span>
+                  <h2 class="project-company-name">Figma</h2>
+                </div>
+                <p class="project-company-years project-company-years-current">'23 - Now</p>
+              </div>
+            </header>
+
+            <article class="project" data-node-id="1:96" data-status="Shipped">
+            <a
+              class="project-media-wrap"
+              data-cursor-verb="Explore"
+              data-cursor-noun="UI3"
+              href="https://www.figma.com/design/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./assets/optimized/01-760.avif 760w, ./assets/optimized/01-1520.avif 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./assets/optimized/01-760.webp 760w, ./assets/optimized/01-1520.webp 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <img
+                  src="./assets/optimized/01-760.jpg"
+                  srcset="./assets/optimized/01-760.jpg 760w, ./assets/optimized/01-1520.jpg 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  alt="Figma UI3 preview"
+                  class="project-media"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  width="760"
+                  height="428"
+                />
+              </picture>
+            </a>
+            <div class="project-copy">
+              <h3 class="project-title">Figma UI3</h3>
+              <p class="project-description">
+                I redesigned Figma’s product suite with
+                <a href="https://ryhan.me/" target="_blank" rel="noopener noreferrer">Ryhan Hassan</a>,
+                <a href="https://mvkb.com/" target="_blank" rel="noopener noreferrer">Tim van Damme</a>,
+                and
+                <a href="https://x.com/_joelmllr?lang=en" target="_blank" rel="noopener noreferrer"
+                  >Joel Miller</a
+                >. Together, we built a unified design language that prized user expression and
+                aligned teams across the company. I helped drive adoption across the company,
+                partnering deeply with operators to ensure the system shipped on time and enabled
+                us to scale from 2 products to 7 in one year.
+              </p>
+            </div>
+            </article>
+
+            <article class="project" data-node-id="1:27" data-status="Shipped and in use">
+            <div
+              class="project-media-wrap"
+              data-cursor-noun="Projects under NDA"
+              data-cursor-variant="muted"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./assets/optimized/02-760.avif 760w, ./assets/optimized/02-1520.avif 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./assets/optimized/02-760.webp 760w, ./assets/optimized/02-1520.webp 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <img
+                  src="./assets/optimized/02-760.jpg"
+                  srcset="./assets/optimized/02-760.jpg 760w, ./assets/optimized/02-1520.jpg 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  alt="Figma Pattern Library preview"
+                  class="project-media"
+                  loading="lazy"
+                  decoding="async"
+                  width="760"
+                  height="428"
+                />
+              </picture>
+            </div>
+            <div class="project-copy">
+              <h3 class="project-title">Figma Pattern Library</h3>
+              <p class="project-description">
+                I created Figma’s Pattern Library with
+                <a href="https://ryhan.me/" target="_blank" rel="noopener noreferrer">Ryhan Hassan</a>,
+                building core components and scaling the color system to our entire platform. I
+                drove education and adoption across teams to help our design system come online so
+                we could scale rapidly. It now underpins all of Figma's products, supports
+                high-contrast accessibility, and empowers teams to ship with greater speed and
+                quality.
+              </p>
+            </div>
+            </article>
+
+            <article class="project" data-node-id="figma-shipped" data-status="Shipped">
+            <div class="project-media-wrap" data-cursor-verb="Explore" data-cursor-noun="Beyond">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./assets/optimized/03-760.avif 760w, ./assets/optimized/03-1520.avif 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./assets/optimized/03-760.webp 760w, ./assets/optimized/03-1520.webp 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <img
+                  src="./assets/optimized/03-760.jpg"
+                  srcset="./assets/optimized/03-760.jpg 760w, ./assets/optimized/03-1520.jpg 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  alt="Things I've shipped at Figma preview"
+                  class="project-media"
+                  loading="lazy"
+                  decoding="async"
+                  width="760"
+                  height="428"
+                />
+              </picture>
+            </div>
+            <div class="project-copy">
+              <h3 class="project-title">Other things I’ve shipped at Figma</h3>
+              <p class="project-description">
+                I often stayed close to the work while I was building Figma's design system. I
+                drove and shipped several core features across Figma, such as split tab windowing,
+                enterprise monetization controls, and publishing flows within Figma Make.
+              </p>
+            </div>
+            </article>
+          </section>
+
+          <section class="project-company" data-company="nothing">
+            <header class="project-company-header" aria-label="nothing case studies">
+              <div class="project-company-header-main">
+                <div class="project-company-header-left">
+                  <span class="project-company-icon-shell" aria-hidden="true">
+                    <img
+                      src="./assets/company-icons/nothing-40.png"
+                      srcset="./assets/company-icons/nothing-40.png 1x, ./assets/company-icons/nothing-80.png 2x"
+                      alt=""
+                      class="project-company-icon"
+                      width="40"
+                      height="40"
+                      decoding="async"
+                    />
+                  </span>
+                  <h2 class="project-company-name">nothing</h2>
+                </div>
+                <p class="project-company-years">'20+</p>
+              </div>
+            </header>
+
+            <article class="project" data-node-id="1:64" data-status="Shipped">
+            <a
+              class="project-media-wrap"
+              data-cursor-verb="Explore"
+              data-cursor-noun="nothing"
+              href="https://us.nothing.tech/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./assets/optimized/04-760.avif 760w, ./assets/optimized/04-1520.avif 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./assets/optimized/04-760.webp 760w, ./assets/optimized/04-1520.webp 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <img
+                  src="./assets/optimized/04-760.jpg"
+                  srcset="./assets/optimized/04-760.jpg 760w, ./assets/optimized/04-1520.jpg 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  alt="nothing brand and ear 1 preview"
+                  class="project-media"
+                  loading="lazy"
+                  decoding="async"
+                  width="760"
+                  height="428"
+                />
+              </picture>
+            </a>
+            <div class="project-copy">
+              <h3 class="project-title">nothing brand &amp; ear:1</h3>
+              <p class="project-description">
+                In nothing’s early days, I supported the launch of ear(1), brand positioning, and
+                fundraising efforts while informally advising the founder,
+                <a
+                  href="https://www.wired.com/story/nothing-phone-1-smartphone-carl-pei-revolution/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Carl Pei</a
+                >. Carl and I jammed on a grassroots social media strategy that the team carried
+                forward to boost their marketing. Their
+                <a
+                  href="https://www.youtube.com/@NothingTechnology"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >YouTube channel</a
+                >
+                has grown to 1.2mm subscribers since then. nothing is now a
+                <a
+                  href="https://www.reuters.com/technology/smartphone-maker-nothing-raises-200-million-13-billion-valuation-2025-09-16/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >~$1.3B business</a
+                >. The credit all goes to the team for working hard and following through.
+              </p>
+            </div>
+            </article>
+          </section>
+
+          <section class="project-company" data-company="microsoft">
+            <header class="project-company-header" aria-label="Microsoft case studies">
+              <div class="project-company-header-main">
+                <div class="project-company-header-left">
+                  <span class="project-company-icon-shell" aria-hidden="true">
+                    <img
+                      src="./assets/company-icons/msft-40.png"
+                      srcset="./assets/company-icons/msft-40.png 1x, ./assets/company-icons/msft-80.png 2x"
+                      alt=""
+                      class="project-company-icon"
+                      width="40"
+                      height="40"
+                      decoding="async"
+                    />
+                  </span>
+                  <h2 class="project-company-name">Microsoft</h2>
+                </div>
+                <p class="project-company-years">'18-'22</p>
+              </div>
+            </header>
+
+            <article class="project" data-node-id="1:76" data-status="Shipped">
+            <a
+              class="project-media-wrap"
+              data-cursor-verb="Explore"
+              data-cursor-noun="Outlook watchOS"
+              href="https://apps.apple.com/us/app/microsoft-outlook/id951937596"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./assets/optimized/05-760.avif 760w, ./assets/optimized/05-1520.avif 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./assets/optimized/05-760.webp 760w, ./assets/optimized/05-1520.webp 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <img
+                  src="./assets/optimized/05-760.jpg"
+                  srcset="./assets/optimized/05-760.jpg 760w, ./assets/optimized/05-1520.jpg 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  alt="Microsoft Outlook watchOS preview"
+                  class="project-media"
+                  loading="lazy"
+                  decoding="async"
+                  width="760"
+                  height="428"
+                />
+              </picture>
+            </a>
+            <div class="project-copy">
+              <h3 class="project-title">Microsoft Outlook watchOS</h3>
+              <p class="project-description">
+                In '19, I led the watchOS experience for Microsoft Outlook, beginning with a
+                redesign of push notifications that improved engagement and brought new focus to
+                the product. That effort grew into a full wearable redesign and a cohesive design
+                language. Monthly active users increased from ~750K to over 12M, helping establish
+                Outlook as a meaningful part of Microsoft’s wearable ecosystem.
+              </p>
+            </div>
+            </article>
+
+            <article class="project" data-node-id="11:273" data-status="Shipped">
+            <a
+              class="project-media-wrap"
+              data-cursor-verb="Explore"
+              data-cursor-noun="Outlook Mobile"
+              href="https://apps.apple.com/us/app/microsoft-outlook/id951937596"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./assets/optimized/06-760.avif 760w, ./assets/optimized/06-1520.avif 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./assets/optimized/06-760.webp 760w, ./assets/optimized/06-1520.webp 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <img
+                  src="./assets/optimized/06-760.jpg"
+                  srcset="./assets/optimized/06-760.jpg 760w, ./assets/optimized/06-1520.jpg 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  alt="Microsoft iOS and Android preview"
+                  class="project-media"
+                  loading="lazy"
+                  decoding="async"
+                  width="760"
+                  height="428"
+                />
+              </picture>
+            </a>
+            <div class="project-copy">
+              <h3 class="project-title">Microsoft Office iOS &amp; Android</h3>
+              <p class="project-description">
+                In '18, I joined Microsoft as a Senior Product Designer on Outlook Mobile, where
+                I shipped features and integrations across iOS and Android. I worked across teams
+                to keep the product cohesive and dependable, strengthening the shared component
+                library and designing experiences across the Microsoft Office mobile ecosystem. I
+                also supported the rollout of Dark Mode and Fluent Mobile, and helped guide our
+                transition from Sketch and Abstract to Figma.
+              </p>
+            </div>
+            </article>
+          </section>
+
+          <section class="project-company" data-company="blue-apron">
+            <header class="project-company-header" aria-label="Blue Apron case studies">
+              <div class="project-company-header-main">
+                <div class="project-company-header-left">
+                  <span class="project-company-icon-shell" aria-hidden="true">
+                    <img
+                      src="./assets/company-icons/blueapron-40.png"
+                      srcset="./assets/company-icons/blueapron-40.png 1x, ./assets/company-icons/blueapron-80.png 2x"
+                      alt=""
+                      class="project-company-icon"
+                      width="40"
+                      height="40"
+                      decoding="async"
+                    />
+                  </span>
+                  <h2 class="project-company-name">Blue Apron</h2>
+                </div>
+                <p class="project-company-years">'15-'18</p>
+              </div>
+            </header>
+
+            <article class="project" data-node-id="16:294" data-status="Shipped">
+            <div
+              class="project-media-wrap"
+              data-cursor-noun="Archived"
+              data-cursor-variant="muted"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./assets/optimized/07-760.avif 760w, ./assets/optimized/07-1520.avif 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./assets/optimized/07-760.webp 760w, ./assets/optimized/07-1520.webp 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <img
+                  src="./assets/optimized/07-760.jpg"
+                  srcset="./assets/optimized/07-760.jpg 760w, ./assets/optimized/07-1520.jpg 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  alt="Blue Apron iOS preview"
+                  class="project-media"
+                  loading="lazy"
+                  decoding="async"
+                  width="760"
+                  height="428"
+                />
+              </picture>
+            </div>
+            <div class="project-copy">
+              <h3 class="project-title">Blue Apron iOS</h3>
+              <p class="project-description">
+                In '15, I joined Blue Apron as a Product Designer, where my first project was
+                leading the redesign of the iOS app. I partnered across the company to translate
+                the complexity of meal kit deliveries into a mobile experience that felt intuitive,
+                convenient, and deeply personal for customers.
+              </p>
+            </div>
+            </article>
+          </section>
+
+          <section class="project-company" data-company="nike">
+            <header class="project-company-header" aria-label="Nike case studies">
+              <div class="project-company-header-main">
+                <div class="project-company-header-left">
+                  <span class="project-company-icon-shell" aria-hidden="true">
+                    <img
+                      src="./assets/company-icons/nike-40.png"
+                      srcset="./assets/company-icons/nike-40.png 1x, ./assets/company-icons/nike-80.png 2x"
+                      alt=""
+                      class="project-company-icon"
+                      width="40"
+                      height="40"
+                      decoding="async"
+                    />
+                  </span>
+                  <h2 class="project-company-name">Nike</h2>
+                </div>
+                <p class="project-company-years">'13-'15</p>
+              </div>
+            </header>
+
+            <article class="project" data-node-id="16:350" data-status="Archived">
+            <div
+              class="project-media-wrap"
+              data-cursor-noun="Archived"
+              data-cursor-variant="muted"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="./assets/optimized/08-760.avif 760w, ./assets/optimized/08-1520.avif 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="./assets/optimized/08-760.webp 760w, ./assets/optimized/08-1520.webp 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+                <img
+                  src="./assets/optimized/08-760.jpg"
+                  srcset="./assets/optimized/08-760.jpg 760w, ./assets/optimized/08-1520.jpg 1520w"
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  alt="Nike preview"
+                  class="project-media"
+                  loading="lazy"
+                  decoding="async"
+                  width="760"
+                  height="428"
+                />
+              </picture>
+            </div>
+            <div class="project-copy">
+              <h3 class="project-title">Nike</h3>
+              <p class="project-description">
+                In '13, I began my career at R/GA supporting the Nike brand across large-scale
+                campaign launches and digital experiences. The work immersed me in a high-bar
+                creative environment and shaped my early love for craft, precision, and brand
+                storytelling.
+              </p>
+            </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="details" data-node-id="1:182" data-company="etc-bio">
+          <h2 class="section-headline" data-node-id="5:228">etc</h2>
+
+          <div class="details-body" data-node-id="1:183">
+            <div class="details-grid" data-node-id="1:119">
+              <article class="detail-card" data-node-id="1:109">
+                <h3 class="detail-title">Talks</h3>
+                <div class="detail-row talk-row" data-cursor-verb="See more on" data-cursor-noun="Designing UI3">
+                  <div class="talk-copy">
+                    <p class="project-title talk-title">Designing UI3</p>
+                    <p class="project-description talk-description">
+                      A walkthrough of the design decisions and component architecture behind
+                      Figma’s UI3 redesign.
+                    </p>
+                    <div class="talk-badge-row">
+                      <span class="inline-badge talk-badge--brand"><span class="inline-badge__label">Config '24 Livestream</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row talk-row" data-cursor-verb="See more on" data-cursor-noun="Scaling the Figma Pattern Library">
+                  <div class="talk-copy">
+                    <p class="project-title talk-title">Scaling the Figma Pattern Library</p>
+                    <p class="project-description talk-description">
+                      A talk on how the Figma Pattern Library supports product development and
+                      scales across teams.
+                    </p>
+                    <div class="talk-badge-row">
+                      <span class="inline-badge talk-badge--brand"><span class="inline-badge__label">Figma APAC Livestream</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row talk-row" data-cursor-verb="See more on" data-cursor-noun="Inside the Figma Pattern Library">
+                  <div class="talk-copy">
+                    <p class="project-title talk-title">Inside the Figma Pattern Library</p>
+                    <p class="project-description talk-description">
+                      A public breakdown of how Figma’s internal component library was designed and
+                      evolved to support a growing product suite.
+                    </p>
+                    <div class="talk-badge-row">
+                      <span class="inline-badge talk-badge--brand"><span class="inline-badge__label">Figma Blog</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row talk-row" data-cursor-noun="Internal only" data-cursor-variant="muted">
+                  <div class="talk-copy">
+                    <p class="project-title talk-title">Introducing the Figma Pattern Library</p>
+                    <p class="project-description talk-description">
+                      An internal talk introducing the refreshed Figma Pattern Library and the
+                      resources created to support adoption.
+                    </p>
+                    <div class="talk-badge-row">
+                      <span class="inline-badge"><span class="inline-badge__label">Internal</span></span>
+                      <span class="inline-badge inline-badge--secondary"><span class="inline-badge__label">Available on request</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row talk-row" data-cursor-noun="Internal only" data-cursor-variant="muted">
+                  <div class="talk-copy">
+                    <p class="project-title talk-title">Designing the UI3 Onboarding Experience</p>
+                    <p class="project-description talk-description">
+                      A walkthrough of the UI3 onboarding experience and how it helps users
+                      understand and transition to the redesigned interface.
+                    </p>
+                    <div class="talk-badge-row">
+                      <span class="inline-badge"><span class="inline-badge__label">Internal</span></span>
+                      <span class="inline-badge inline-badge--secondary"><span class="inline-badge__label">Available on request</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row talk-row" data-cursor-noun="Internal only" data-cursor-variant="muted">
+                  <div class="talk-copy">
+                    <p class="project-title talk-title">Relaunching the Figma Pattern Library</p>
+                    <p class="project-description talk-description">
+                      A talk outlining the vision, direction, and adoption strategy for the Figma
+                      Pattern Library.
+                    </p>
+                    <div class="talk-badge-row">
+                      <span class="inline-badge"><span class="inline-badge__label">Internal</span></span>
+                      <span class="inline-badge inline-badge--secondary"><span class="inline-badge__label">Available on request</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row talk-row" data-cursor-noun="Internal only" data-cursor-variant="muted">
+                  <div class="talk-copy">
+                    <p class="project-title talk-title">Designing Dark Mode</p>
+                    <p class="project-description talk-description">
+                      A talk from my time at Microsoft exploring the design considerations behind
+                      implementing dark mode across product surfaces.
+                    </p>
+                    <div class="talk-badge-row">
+                      <span class="inline-badge"><span class="inline-badge__label">Internal</span></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+
+            <article class="detail-card awards-card" data-node-id="1:157">
+              <h3 class="detail-title">Awards</h3>
+              <div class="detail-row">
+                <span class="detail-name">TechRadar Awards</span>
+                <span class="detail-meta">Best of '21</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">Art Directors Club</span>
+                <span class="detail-meta medal medal-gold">Gold</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">Cannes Lions '15, Wearable</span>
+                <span class="detail-meta medal medal-gold">Gold</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">Cannes Lions '15, Innovation</span>
+                <span class="detail-meta medal medal-silver">Silver</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">Cannes Lions '15, Mobile</span>
+                <span class="detail-meta medal medal-bronze">Bronze</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">Cannes Lions '14, Music</span>
+                <span class="detail-meta medal medal-silver">Silver</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">CLIO '15, Digital</span>
+                <span class="detail-meta medal medal-bronze">Bronze</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">CES '16 Awards</span>
+                <span class="detail-meta">Winner</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">Effie</span>
+                <span class="detail-meta medal medal-silver">Silver</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">Engadget Best of CES '16</span>
+                <span class="detail-meta">Winner</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">London IA, Product Design</span>
+                <span class="detail-meta medal medal-bronze">Bronze</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">London IA, Innovation</span>
+                <span class="detail-meta medal medal-bronze">Bronze</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">MMA The Smarties '15</span>
+                <span class="detail-meta">Winner</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">MWC Glomo Awards</span>
+                <span class="detail-meta">Winner</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">The One Show, Integrated Apps</span>
+                <span class="detail-meta medal medal-gold">Gold</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">The One Show, Mobile / UX</span>
+                <span class="detail-meta medal medal-silver">Silver</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-name">The One Show, Mobile</span>
+                <span class="detail-meta medal medal-bronze">Bronze</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="bio-footer" data-node-id="18:369" data-company="etc-bio">
+      <svg
+        class="bio-footer-wave"
+        viewBox="0 0 1200 120"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          class="bio-footer-wave-path"
+          d="M0 120 L0 92 C80 92 120 92 200 92 C280 92 320 92 400 92 C480 92 520 92 600 92 C680 92 720 92 800 92 C880 92 920 92 1000 92 C1080 92 1120 92 1200 92 L1200 120 Z"
+        />
+      </svg>
+      <img
+        src="./assets/me.png"
+        alt="Wayne Sun portrait"
+        class="bio-portrait"
+        width="316"
+        height="316"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="bio-content" data-node-id="16:308">
+        <h2 class="bio-heading">waynesun</h2>
+        <p class="bio-body">
+          Hey, I’m a product designer based in NYC. My background is rooted in startups and tech
+          consumer products, and I’ve built out my toolkit through experiences at companies across
+          all stages. I prefer being behind the scenes, enjoy heads-down focus time, and love
+          working closely with operators to define and understand success.
+        </p>
+
+        <div class="bio-grid">
+          <article class="bio-card">
+            <h3 class="bio-card-title">Where i’ve been</h3>
+            <div class="bio-row"><span>Figma</span><span>'23</span></div>
+            <div class="bio-row"><span>Instagram</span><span>'22</span></div>
+            <div class="bio-row"><span>Microsoft</span><span>'18</span></div>
+            <div class="bio-row"><span>Blue Apron</span><span>'15</span></div>
+            <div class="bio-row"><span>R/GA (Nike)</span><span>'13</span></div>
+          </article>
+          <article class="bio-card">
+            <h3 class="bio-card-title">Where I am</h3>
+            <div class="bio-row">
+              <span>Instagram</span>
+              <span
+                ><a href="http://instagram.com/waynesun" target="_blank" rel="noopener noreferrer"
+                  >@waynesun</a
+                ></span
+              >
+            </div>
+            <div class="bio-row">
+              <span>IG Threads</span>
+              <span
+                ><a
+                  href="https://www.threads.com/@waynesun"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >@waynesun</a
+                ></span
+              >
+            </div>
+            <div class="bio-row">
+              <span>X.com</span>
+              <span
+                ><a href="http://x.com/w4ynesun" target="_blank" rel="noopener noreferrer"
+                  >@w4ynesun</a
+                ></span
+              >
+            </div>
+            <div class="bio-row">
+              <span>LinkedIn</span>
+              <span
+                ><a
+                  href="https://www.linkedin.com/in/uusunn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit</a
+                ></span
+              >
+            </div>
+            <div class="bio-row">
+              <span>Email</span>
+              <span><a href="mailto:waynesunn@gmail.com">Email me</a></span>
+            </div>
+          </article>
+        </div>
+
+        <p class="bio-footnote">
+          Made in NYC
+          <br />
+          紐約製造
+        </p>
+      </div>
+    </footer>
+    <script src="./avatar-interaction.js" defer></script>
+    <script src="./haptics.js" defer></script>
+    <script src="./image-tilt.js" defer></script>
+    <script src="./header-time.js" defer></script>
+    <script src="./header-swap.js" defer></script>
+    <script src="./hero-video-scroll.js" defer></script>
+    <script src="./scroll-prompt.js" defer></script>
+    <script src="./cursor-label.js" defer></script>
+    <script src="./company-nav-dropdown.js" defer></script>
+    <script src="./project-content-footer.js" defer></script>
+    <script src="./footer-wave-edge.js" defer></script>
+  </body>
+</html>

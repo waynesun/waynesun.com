@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Continue Prompt Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Fragment+Mono:ital@0;1&family=Noto+Sans+JP:wght@900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --page-bg: #0b0c0c;
+        --bar-bg: #a2aab2;
+        --bar-ink: #0b0c0c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--page-bg);
+        font-family: "Fragment Mono", monospace;
+        padding: 32px 20px;
+      }
+
+      .stage {
+        width: min(760px, 100%);
+      }
+
+      .scroll-prompt {
+        width: 100%;
+        min-height: 30px;
+        border: 0;
+        border-radius: 5px;
+        background: var(--bar-bg);
+        color: var(--bar-ink);
+        padding: 4px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: uppercase;
+      }
+
+      .arrow {
+        font-family: "Figtree", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 22px;
+        letter-spacing: -0.22px;
+        animation: arrowPulseDown 1300ms ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      .label-en {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-family: "Fragment Mono", monospace;
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: -0.2px;
+        white-space: nowrap;
+        color: var(--bar-ink);
+      }
+
+      .label-ja {
+        flex: 0 0 auto;
+        font-family: "Figtree", "Noto Sans JP", sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 22px;
+        letter-spacing: -1.2px;
+        white-space: nowrap;
+      }
+
+      @keyframes arrowPulseDown {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(1.5px);
+          opacity: 0.92;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .scroll-prompt {
+          padding: 4px 10px;
+        }
+
+        .arrow,
+        .label-ja,
+        .label-en {
+          font-size: 10px;
+          line-height: 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .arrow {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="scroll-prompt" role="status" aria-label="Scroll prompt">
+        <span class="arrow" aria-hidden="true">↓</span>
+        <span class="label-en">scroll me please</span>
+        <span class="label-ja">スクロール</span>
+      </div>
+    </main>
+  </body>
+</html>
