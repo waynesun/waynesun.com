@@ -51,12 +51,12 @@
     window.localStorage.getItem("navDebug") === "1";
   var debugEl = null;
   var dropdownIconByCompany = {
-    figma: "./assets/sm/ico-figma-sm.png",
-    nothing: "./assets/sm/ico-nothing-sm.png",
-    microsoft: "./assets/sm/ico-microsoft-sm.png",
-    "blue-apron": "./assets/sm/ico-blueapron-sm.png",
-    nike: "./assets/sm/ico-nike-sm.png",
-    "etc-bio": "./assets/sm/ico-etc-sm.png"
+    figma: "./assets/company-icons/figma-72.png",
+    nothing: "./assets/company-icons/nothing-72.png",
+    microsoft: "./assets/company-icons/msft-72.png",
+    "blue-apron": "./assets/company-icons/blueapron-72.png",
+    nike: "./assets/company-icons/nike-72.png",
+    "etc-bio": "./assets/company-icons/etc-72.png"
   };
   var dropdownLabelByCompany = {
     nothing: "nothing",
