@@ -784,7 +784,7 @@
       var actionIcon = document.createElement("img");
       actionIcon.className = "project-copy-action-icon";
       actionIcon.setAttribute("aria-hidden", "true");
-      actionIcon.src = "./assets/ico-play.svg";
+      actionIcon.src = "./assets/icons/ico-play.svg";
       actionIcon.alt = "";
       actionIcon.width = 24;
       actionIcon.height = 24;

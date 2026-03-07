@@ -6,7 +6,7 @@
         return;
       }
       avatar.dataset.fallbackApplied = "1";
-      avatar.src = "./assets/avatar.svg";
+      avatar.src = "./assets/avatar/avatar.svg";
     }, { once: true });
   });
 
