@@ -19,7 +19,7 @@
       ]
     },
     {
-      "source": "/:path*.(mp4|webm|mov)",
+      "source": "/:path*.(mp4|webm|mov|m3u8|m4s|ts)",
       "headers": [
         {
           "key": "Cache-Control",
