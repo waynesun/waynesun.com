@@ -13,20 +13,26 @@ npx serve .
 ## Build scripts
 
 ```bash
-# Optimize project thumbnail images (requires Node.js)
-node scripts/optimize-thumbnails.mjs
+# Install dependencies
+npm install
 
-# Optimize source videos for mobile/desktop web delivery
+# Optimize project thumbnail images
+npm run optimize:images
+
+# Optimize source videos for mobile/desktop web delivery (requires ffmpeg)
 npm run optimize:video
 
 # Optimize source videos quickly (skip SSIM checks)
 npm run optimize:video:fast
 
 # Audit CSS/HTML for color literals
-./scripts/check-color-literals.sh
+npm run check:color-literals
 
 # Check WCAG contrast ratios
-node scripts/check-wcag-contrast.mjs
+npm run check:wcag
+
+# Run all checks
+npm run check:all
 ```
 
 Optimization workflow references:

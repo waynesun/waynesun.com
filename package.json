@@ -1,8 +1,11 @@
 {
   "scripts": {
+    "optimize:images": "node scripts/optimize-thumbnails.mjs",
     "optimize:video": "node scripts/optimize-video.mjs",
     "optimize:video:fast": "node scripts/optimize-video.mjs --skip-ssim",
-    "check:color-literals": "./scripts/check-color-literals.sh"
+    "check:color-literals": "./scripts/check-color-literals.sh",
+    "check:wcag": "node scripts/check-wcag-contrast.mjs",
+    "check:all": "npm run check:color-literals && npm run check:wcag"
   },
   "devDependencies": {
     "ffmpeg-static": "^5.3.0",
