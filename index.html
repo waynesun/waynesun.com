@@ -163,15 +163,41 @@
         playsinline
         webkit-playsinline="true"
         preload="none"
-        poster="./assets/optimized/01-760.jpg"
+        poster="./assets/video-optimized/hero-source-poster.jpg"
       >
         <source
-          src="./assets/hero-h264.mp4"
-          type="video/mp4"
+          src="./assets/video-optimized/hero-source-mobile-vp9.webm"
+          type='video/webm; codecs="vp9,opus"'
+          media="(max-width: 768px)"
         />
         <source
-          src="./assets/hero-h265.mp4"
-          type="video/mp4"
+          src="./assets/video-optimized/hero-source-mobile-h265.mp4"
+          type='video/mp4; codecs="hvc1.1.6.L123.B0,mp4a.40.2"'
+          media="(max-width: 768px)"
+        />
+        <source
+          src="./assets/video-optimized/hero-source-mobile-h264.mp4"
+          type='video/mp4; codecs="avc1.4d401f,mp4a.40.2"'
+          media="(max-width: 768px)"
+        />
+        <source
+          src="./assets/video-optimized/hero-source-desktop-vp9.webm"
+          type='video/webm; codecs="vp9,opus"'
+          media="(min-width: 769px)"
+        />
+        <source
+          src="./assets/video-optimized/hero-source-desktop-h265.mp4"
+          type='video/mp4; codecs="hvc1.1.6.L123.B0,mp4a.40.2"'
+          media="(min-width: 769px)"
+        />
+        <source
+          src="./assets/video-optimized/hero-source-desktop-h264.mp4"
+          type='video/mp4; codecs="avc1.4d401f,mp4a.40.2"'
+          media="(min-width: 769px)"
+        />
+        <source
+          src="./assets/hero-h264.mp4"
+          type='video/mp4; codecs="avc1.4d401f,mp4a.40.2"'
         />
       </video>
       <div class="hero-video-overlay"></div>
