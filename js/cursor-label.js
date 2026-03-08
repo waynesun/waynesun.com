@@ -13,7 +13,7 @@
   label.className = 'cursor-readmore';
   label.setAttribute('aria-hidden', 'true');
   label.innerHTML =
-    '<span class="cursor-readmore-text"><span class="cursor-readmore-verb">Explore</span><span class="cursor-readmore-noun">Figma UI3</span></span>';
+    '<span class="cursor-readmore-text"><span class="cursor-readmore-verb">Explore</span><span class="cursor-readmore-noun">Figma UI3</span><span class="cursor-readmore-arrow" aria-hidden="true">↗</span></span>';
   document.body.appendChild(label);
 
   var textNode = label.querySelector('.cursor-readmore-text');
@@ -72,6 +72,7 @@
       if (suffix) {
         pieces.push('<span class="cursor-readmore-suffix">' + suffix + '</span>');
       }
+      pieces.push('<span class="cursor-readmore-arrow" aria-hidden="true">↗</span>');
       textNode.innerHTML = pieces.join('');
     }
 

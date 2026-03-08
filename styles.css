@@ -1603,6 +1603,22 @@ button:not(:disabled):focus-visible {
   margin-left: 6px;
 }
 
+.cursor-readmore-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.02em;
+  font-weight: 400;
+  line-height: 1;
+  color: currentColor;
+  vertical-align: baseline;
+  transform: translateY(0.01em);
+}
+
+.cursor-readmore.is-muted .cursor-readmore-arrow {
+  display: none;
+}
+
 .project-media-wrap {
   --hover-scale: 1;
   --lift-y: 0px;
@@ -2471,22 +2487,6 @@ body.is-depth-blur-open {
   font-weight: 500;
 }
 
-.details[data-company="etc-bio"] .talk-title-arrow {
-  display: inline-block;
-  margin-left: 2px;
-  line-height: 1;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-weight: 500;
-  font-size: 0.88em;
-  color: rgba(255, 255, 255, 0.24);
-  vertical-align: middle;
-  transform: translateY(0.01em);
-}
-
-.details[data-company="etc-bio"] .talk-title-arrow::before {
-  content: "\2197";
-}
-
 .details[data-company="etc-bio"] .talk-description {
   color: var(--etc-text-body);
   width: 100%;
@@ -2514,6 +2514,17 @@ body.is-depth-blur-open {
 
 .talk-badge-row .inline-badge {
   margin-right: 0;
+}
+
+.inline-badge__arrow {
+  display: inline-block;
+  margin-left: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.02em;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: baseline;
+  transform: translateY(0.01em);
 }
 
 .details[data-company="etc-bio"] .talk-link {
