@@ -133,7 +133,7 @@
   --etc-oklch-tertiary: oklch(0.64 0.014 245);
   --etc-oklch-link-hover: oklch(0.76 0.012 242);
   --etc-oklch-row-hover-bg: oklch(0.74 0.012 245 / 0.03);
-  --etc-oklch-row-hover-border: oklch(0.74 0.012 245 / 0.08);
+  --etc-oklch-row-hover-border: oklch(0.74 0.012 245 / 0.32);
 
   --etc-lum-anchor: var(--etc-oklch-anchor);
   --etc-lum-row-title: var(--etc-oklch-row-title);
@@ -225,7 +225,7 @@
   --etc-lum-tertiary: oklch(0.61 0.013 245);
   --etc-lum-link-hover: oklch(0.73 0.011 243);
   --etc-lum-row-hover-bg: oklch(0.72 0.011 245 / 0.024);
-  --etc-lum-row-hover-border: oklch(0.72 0.011 245 / 0.065);
+  --etc-lum-row-hover-border: oklch(0.72 0.011 245 / 0.32);
 }
 
 :root[data-etc-tone="punchier"] {
@@ -235,7 +235,7 @@
   --etc-lum-tertiary: oklch(0.67 0.016 244);
   --etc-lum-link-hover: oklch(0.80 0.014 241);
   --etc-lum-row-hover-bg: oklch(0.76 0.014 244 / 0.038);
-  --etc-lum-row-hover-border: oklch(0.76 0.014 244 / 0.1);
+  --etc-lum-row-hover-border: oklch(0.76 0.014 244 / 0.32);
 }
 
 *,
@@ -2434,7 +2434,7 @@ body.is-depth-blur-open {
 .details[data-company="etc-bio"] .talk-row:hover,
 .details[data-company="etc-bio"] .talk-row:focus-within {
   background-color: var(--etc-row-hover-bg);
-  border-color: var(--etc-talk-row-hover-border);
+  border-color: var(--etc-row-hover-border);
 }
 
 .detail-name {
