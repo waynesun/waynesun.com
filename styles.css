@@ -1554,16 +1554,18 @@ button:not(:disabled):focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 5px 13px 13px 13px;
-  border: 1px solid var(--brand-color);
+  height: var(--inline-badge-height);
+  padding-inline: var(--inline-badge-padding-inline);
+  border-radius: var(--inline-badge-radius);
+  border: 0;
   background: var(--brand-color);
   color: var(--text-inverse);
   font-family: "Fragment Mono", monospace;
-  font-size: 14px;
+  font-size: var(--inline-badge-font-size);
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.28px;
+  letter-spacing: var(--inline-badge-letter-spacing);
+  text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
   transform: translate3d(-9999px, -9999px, 0);
@@ -1576,9 +1578,8 @@ button:not(:disabled):focus-visible {
 }
 
 .cursor-readmore.is-muted {
-  border-color: var(--text-secondary);
-  background: var(--text-secondary);
-  color: var(--text-inverse);
+  background: var(--etc-text-body);
+  color: var(--inline-badge-punched-text);
 }
 
 .cursor-readmore-text {
@@ -2434,6 +2435,14 @@ body.is-depth-blur-open {
   align-items: flex-start;
 }
 
+.details[data-company="etc-bio"] a.talk-row,
+.details[data-company="etc-bio"] a.talk-row:visited,
+.details[data-company="etc-bio"] a.talk-row:hover,
+.details[data-company="etc-bio"] a.talk-row:focus-visible {
+  text-decoration: none;
+  color: inherit;
+}
+
 .talk-row + .talk-row {
   margin-top: 0;
 }
@@ -2460,6 +2469,22 @@ body.is-depth-blur-open {
 .details[data-company="etc-bio"] .talk-title {
   color: var(--etc-text-row-title);
   font-weight: 500;
+}
+
+.details[data-company="etc-bio"] .talk-title-arrow {
+  display: inline-block;
+  margin-left: 2px;
+  line-height: 1;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+  font-size: 0.88em;
+  color: rgba(255, 255, 255, 0.24);
+  vertical-align: middle;
+  transform: translateY(0.01em);
+}
+
+.details[data-company="etc-bio"] .talk-title-arrow::before {
+  content: "\2197";
 }
 
 .details[data-company="etc-bio"] .talk-description {
