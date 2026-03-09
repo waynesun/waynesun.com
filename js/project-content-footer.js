@@ -673,7 +673,7 @@
     tooltip.className = "project-copy-action-tooltip";
     tooltip.setAttribute("role", "note");
     tooltip.setAttribute("aria-hidden", "true");
-    tooltip.textContent = "Printers working overtime.. check back soon";
+    tooltip.textContent = "Check back soon!";
     document.body.appendChild(tooltip);
     disabledActionTooltipState.element = tooltip;
     return tooltip;
@@ -757,7 +757,7 @@
     var statusValue = getStatusValue(project, hasPublicLink);
     var actionLabel = hasLiveContent
       ? project.getAttribute("data-action-label") || "Open booster pack"
-      : project.getAttribute("data-action-label-disabled") || "Printing cards";
+      : project.getAttribute("data-action-label-disabled") || "WIP";
     var footer = document.createElement("div");
     footer.className = "project-copy-footer";
 
