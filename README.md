@@ -1,4 +1,4 @@
-# My Skunkworks Project Portfolio
+# My Pet Project Personal Portfolio
 
 This is a personal portfolio site featuring product design work, systems, and shipped projects. I initially kickstarted this project to apply my learning to something predictable and low-stakes, and then it became way more fun than I had imagined. 
 
