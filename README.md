@@ -4,7 +4,7 @@ This is a personal portfolio site featuring product design work, systems, and sh
 
 Much of the site was developed with agent support and iterative self-scoring. For example, the menu navigation was generated through prompting, evaluated against best practices, scored for quality gaps, then iteratively re-prompted to rescore and self-correct until it met the target outcome. Honestly my process isn't perfect (you probably know better and i'd love to learn how to improve), but i've been having tons of fun learning.
 
-I tested it on a few things I already understood like interaction behaviors, semantic colors, and media compression. When it seemed to be doing a good job, I scaled it out to other concepts like the dropdown menu / pager interactions and ultimately, the entire website. I've posting it all bare here in the spirit of transparency.
+I tested it on a few things I already understood like interaction behaviors, semantic colors, and media compression. When it seemed to be doing a good job, I scaled it out to other concepts like the dropdown menu / pager interactions and ultimately, the entire website. I've posting it all bare here in the spirit of transparency. I encourage you to poke around and snoop! 
 
 
 ## Local development
