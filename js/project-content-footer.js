@@ -741,6 +741,17 @@
     return hasPublicLink;
   };
 
+  var isBoosterPackProject = function (project) {
+    var company = project.closest(".project-company");
+    if (!company) {
+      return false;
+    }
+    return (
+      company.getAttribute("data-company") === "figma" &&
+      project.getAttribute("data-node-id") === "1:96"
+    );
+  };
+
   var createControlFooter = function (project) {
     var copyContainer = project.querySelector(".project-copy");
     if (!copyContainer) {
@@ -753,7 +764,8 @@
 
     var url = getProjectUrl(project);
     var hasPublicLink = Boolean(url);
-    var hasLiveContent = hasLiveCaseStudyContent(project, hasPublicLink);
+    var hasLiveContent =
+      hasLiveCaseStudyContent(project, hasPublicLink) && isBoosterPackProject(project);
     var statusValue = getStatusValue(project, hasPublicLink);
     var actionLabel = hasLiveContent
       ? project.getAttribute("data-action-label") || "Open booster pack"
