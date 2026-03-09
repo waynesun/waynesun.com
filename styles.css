@@ -1478,7 +1478,24 @@ button:not(:disabled):focus-visible {
 }
 
 .project-company-years-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--text-strong);
+}
+
+.now-badge {
+  margin-right: 0;
+}
+
+.now-badge--yellow {
+  --inline-badge-fill: var(--lum-dark-100);
+  --inline-badge-punched-text: var(--color-border-accent-brand);
+}
+
+.now-badge--company {
+  --inline-badge-fill: currentColor;
+  --inline-badge-punched-text: var(--color-surface-company-card);
 }
 
 .projects-headline-row {
@@ -2647,14 +2664,25 @@ body.is-depth-blur-open {
   gap: 4px;
 }
 
-.bio-row span:first-child {
+.bio-row > span:first-child {
   flex: 1 1 auto;
 }
 
-.bio-row span:last-child {
+.bio-row > span:last-child {
   white-space: nowrap;
   color: var(--text-inverse-muted);
   text-align: right;
+}
+
+.bio-row-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-company-years-current .now-badge.inline-badge--after,
+.bio-row-year .now-badge.inline-badge--after {
+  margin-left: 0;
 }
 
 .bio-portrait {
