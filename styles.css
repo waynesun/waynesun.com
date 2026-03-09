@@ -2627,6 +2627,14 @@ body.is-depth-blur-open {
   padding-bottom: var(--space-5);
 }
 
+.bio-card--wide {
+  grid-column: 1 / -1;
+}
+
+.bio-card .bio-body {
+  margin: 0;
+}
+
 .bio-card-title {
   margin: 0 0 4px;
   font: inherit;
