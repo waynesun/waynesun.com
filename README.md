@@ -3,7 +3,7 @@
 This is a personal portfolio site featuring product design work, systems, and shipped projects. I initially kickstarted this project to apply my learning to something predictable and low-stakes, and then it became way more fun than I had imagined. There's more than meets the eye here.
 
 ---
-**Speed and heavy media typically aren't a good mix, moreso on mobile.** To fix this, I built image and video optimizer scripts that take exported assets, run them through multiple compression methods, and refactor code references automatically when prompted.
+**Speed and heavy media typically aren't a good mix, even moreso on mobile.** To fix this, I built image and video optimizer scripts that take exported assets, run them through multiple compression methods, and refactor code references automatically when prompted.
 
 - For images, the pipeline currently targets project thumbnails and outputs AVIF/WebP/JPEG at responsive widths. 
 - For video, it generates multiple progressive encodes and HLS renditions with bitrate/quality guardrails. 
