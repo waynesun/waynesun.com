@@ -13,7 +13,6 @@ Together, these scripts helped shrink this site’s payload from about 13MB to r
 ---
 **Much of the site was developed with agent support and iterative self-scoring.** For example, the menu navigation was generated through Figma MCP pulls and refinement prompting, evaluated against best practices, scored for quality gaps, then iteratively re-prompted to rescore and self-correct until it met the target outcome. I'm not an expert at a lot of things, but I can learn and apply myself with what I know. That helps!
 
----
 I tested it on a few things I already understood like interaction behaviors, semantic colors, comfort around front-end, Figma depth, and media compression. When it seemed to be doing a good job, I scaled it out to other concepts like the dropdown menu / pager interactions and ultimately, the entire website. Honestly my process isn't perfect (you probably know better and i'd love to learn how to improve), but i've been having tons of fun learning. I've posting it all bare here in the spirit of transparency. I encourage you to poke around and snoop! 
 
 
