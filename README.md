@@ -2,6 +2,8 @@
 
 Personal portfolio site featuring product design work, systems, and shipped projects. As a part of this, I built a custom-build image and video optimizer that takes my asset exports and run them through different compression methods + refactors them in code whenever I push new assets. It also contains a checker to ensure the foreground and background elements are WCAG accessible. 
 
+Much of this site was built englisting the expertise of agents. For example, the menu navigation was built through prompting, refined via existing best practices, self-scoring, identifying gaps, then prompts to the agent to rescore its own work and self-heal to get better to an ideal.
+
 ## Local development
 
 Open `index.html` in a browser, or use a local server:
