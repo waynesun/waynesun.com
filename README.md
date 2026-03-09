@@ -2,7 +2,7 @@
 
 This is a personal portfolio site featuring product design work, systems, and shipped projects. I initially kickstarted this project to apply my learning to something predictable and low-stakes, and then it became way more fun than I had imagined. 
 
-For example, I built image and video optimizer scripts that takes my asset exports and run them through different compression methods + refactors them in code when prompted. The scripts help shrink this site's payload from 13mb to .5mb-1.5mb (depending on your viewport size).
+I built image and video optimization scripts that take exported assets and generate compressed variants across multiple formats and sizes. For images, the pipeline currently targets project thumbnails and outputs AVIF/WebP/JPEG at responsive widths. For video, it generates multiple progressive encodes and HLS renditions with bitrate/quality guardrails. Together, these scripts helped shrink this site’s payload from about 13MB to roughly 0.5MB–1.5MB, depending on format support and viewport.
 
 Much of the site was developed with agent support and iterative self-scoring. For example, the menu navigation was generated through Figma MCP pulls and refinement prompting, evaluated against best practices, scored for quality gaps, then iteratively re-prompted to rescore and self-correct until it met the target outcome. 
 
