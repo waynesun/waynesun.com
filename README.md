@@ -1,6 +1,6 @@
 # My Pet Project Personal Portfolio
 
-This is a personal portfolio site featuring product design work, systems, and shipped projects. I initially kickstarted this project to apply my learning to something predictable and low-stakes, and then it became way more fun than I had imagined. There's more than meets the eye here.
+This is a personal portfolio site featuring product design work, systems, and shipped projects. I initially kickstarted this project to apply my learning to something predictable and low-stakes, and then it became way more fun than I had imagined. 
 
 ---
 **Speed and heavy media typically aren't a good mix, even moreso on mobile.** To fix this, I built image and video optimizer scripts that take exported assets, run them through multiple compression methods, and refactor code references automatically when prompted.
