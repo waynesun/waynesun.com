@@ -2,6 +2,8 @@
 
 This is a personal portfolio site featuring product design work, systems, and shipped projects. I initially kickstarted this project to apply my learning to something predictable and low-stakes, and then it became way more fun than I had imagined. 
 
+<img width="1436" height="1196" alt="image" src="https://github.com/user-attachments/assets/12619998-f7e4-410e-b674-7e55b74cacc4" />
+
 ---
 **Speed and heavy media typically aren't a good mix, even moreso on mobile.** To fix this, I built image and video optimizer scripts that take exported assets, run them through multiple compression methods, and refactor code references automatically when prompted.
 
