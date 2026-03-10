@@ -18,15 +18,6 @@
   var resumeAttemptCount = 0;
   var maxResumeAttempts = 2;
   var heroIntroHovered = false;
-  var persistedDebug = false;
-  try {
-    persistedDebug = window.localStorage.getItem('videoDebug') === '1';
-  } catch (error) {
-    persistedDebug = false;
-  }
-
-  var debugEnabled =
-    /(?:\?|&)videoDebug=1(?:&|$)/.test(window.location.search) || persistedDebug;
 
   var canAutoplayVideo = function () {
     var saveData = !!(connection && connection.saveData);
@@ -37,26 +28,6 @@
 
   var shouldKeepPlaying = function () {
     return canAutoplayVideo() && document.visibilityState !== 'hidden' && lastProgress < 0.98;
-  };
-
-  var log = function () {
-    if (!debugEnabled || !window.console || typeof window.console.log !== 'function') {
-      return;
-    }
-    var args = Array.prototype.slice.call(arguments);
-    args.unshift('[heroVideo]');
-    window.console.log.apply(window.console, args);
-  };
-
-  var snapshotState = function (label) {
-    log(label, {
-      paused: video.paused,
-      ended: video.ended,
-      readyState: video.readyState,
-      networkState: video.networkState,
-      currentTime: Number(video.currentTime || 0).toFixed(3),
-      visibility: document.visibilityState
-    });
   };
 
   var update = function () {
@@ -92,21 +63,16 @@
 
   var ensurePlayback = function (reason) {
     if (!canAutoplayVideo()) {
-      log('skip play due to user/system preference', reason || 'unknown');
       return;
     }
 
     if (document.visibilityState === 'hidden') {
-      log('skip play while hidden', reason || 'unknown');
       return;
     }
 
-    snapshotState('ensurePlayback:' + (reason || 'unknown'));
     var playResult = video.play();
     if (playResult && typeof playResult.catch === 'function') {
-      playResult.catch(function () {
-        log('play() rejected', reason || 'unknown');
-      });
+      playResult.catch(function () {});
     }
   };
 
@@ -135,18 +101,14 @@
       var advanced = Math.abs(video.currentTime - startTime) > 0.02;
       if (!video.paused && advanced) {
         resumeAttemptCount = 0;
-        log('resume health check passed', reason || 'unknown');
         return;
       }
 
-      snapshotState('resume health check failed:' + (reason || 'unknown'));
       if (resumeAttemptCount >= maxResumeAttempts) {
-        log('resume recovery max attempts reached');
         return;
       }
 
       resumeAttemptCount += 1;
-      log('forcing video reload for recovery attempt', resumeAttemptCount);
       video.load();
       ensurePlayback('reload-recovery-' + resumeAttemptCount);
       scheduleResumeHealthCheck('post-reload-' + resumeAttemptCount);
@@ -169,7 +131,6 @@
     clearResumeCheck();
     if (!video.paused) {
       video.pause();
-      snapshotState('pause:' + (reason || 'unknown'));
     }
   };
 
@@ -205,7 +166,6 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') {
       clearResumeCheck();
-      snapshotState('visibility:hidden');
       return;
     }
 
@@ -233,28 +193,6 @@
   }
 
   window.addEventListener('pagehide', clearResumeCheck);
-
-  [
-    'loadstart',
-    'loadedmetadata',
-    'loadeddata',
-    'canplay',
-    'canplaythrough',
-    'play',
-    'playing',
-    'pause',
-    'waiting',
-    'stalled',
-    'suspend',
-    'emptied',
-    'seeking',
-    'seeked',
-    'error'
-  ].forEach(function (eventName) {
-    video.addEventListener(eventName, function () {
-      snapshotState('event:' + eventName);
-    });
-  });
 
   if (canAutoplayVideo()) {
     if (video.readyState >= 2) {

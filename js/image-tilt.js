@@ -5,9 +5,7 @@
   var finePointerQuery = window.matchMedia ? window.matchMedia("(pointer: fine)") : null;
   if (finePointerQuery && !finePointerQuery.matches) return;
 
-  var clamp = function (value, min, max) {
-    return Math.max(min, Math.min(max, value));
-  };
+  var clamp = window.siteUtils.clamp;
 
   var computeTiltTarget = function (card, clientX, clientY) {
     var rect = card.getBoundingClientRect();

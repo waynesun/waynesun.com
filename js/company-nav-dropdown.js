@@ -46,10 +46,6 @@
   var selectionLockMs = 360;
   var selectionLockUntil = 0;
   var selectionLockedCompanyKey = "";
-  var debugEnabled =
-    /(?:\?|&)navDebug=1(?:&|$)/.test(window.location.search) ||
-    window.localStorage.getItem("navDebug") === "1";
-  var debugEl = null;
   var dropdownIconByCompany = {
     figma: "./assets/company-icons/figma-72.png",
     nothing: "./assets/company-icons/nothing-72.png",
@@ -127,39 +123,6 @@
     // 3 + 24 + 4 + label + 4 + 24 + 3
     var dropdownWidth = 62 + labelWidth;
     dropdown.style.setProperty("--nav-company-dropdown-width", dropdownWidth + "px");
-  };
-
-  var ensureDebug = function () {
-    if (!debugEnabled || debugEl) {
-      return;
-    }
-    debugEl = document.createElement("div");
-    debugEl.setAttribute("id", "navDebugOverlay");
-    debugEl.style.position = "fixed";
-    debugEl.style.left = "12px";
-    debugEl.style.bottom = "12px";
-    debugEl.style.zIndex = "9999";
-    debugEl.style.padding = "8px 10px";
-    debugEl.style.border = "1px solid var(--color-border-overlay-control-disabled, rgba(255,255,255,0.2))";
-    debugEl.style.borderRadius = "8px";
-    debugEl.style.background = "var(--color-surface-debug-overlay, rgba(0,0,0,0.72))";
-    debugEl.style.color = "var(--color-text-content-strong, rgba(255,255,255,0.9))";
-    debugEl.style.fontFamily = "monospace";
-    debugEl.style.fontSize = "12px";
-    debugEl.style.lineHeight = "1.4";
-    debugEl.style.pointerEvents = "none";
-    debugEl.style.whiteSpace = "pre";
-    document.body.appendChild(debugEl);
-  };
-
-  var updateDebug = function (text) {
-    if (!debugEnabled) {
-      return;
-    }
-    ensureDebug();
-    if (debugEl) {
-      debugEl.textContent = text;
-    }
   };
 
   var positionMenu = function () {
@@ -541,16 +504,6 @@
     if (isMenuOpen) {
       positionMenu();
     }
-    updateDebug(
-      "active: " +
-        (activeCompanyKey || "-") +
-        "\ncandidate: " +
-        (currentSection ? currentSection.getAttribute("data-company") : "-") +
-        "\nvelocity(px/ms): " +
-        scrollVelocityPxPerMs.toFixed(3) +
-        "\nlock(ms): " +
-        Math.max(0, selectionLockUntil - Date.now())
-    );
   };
 
   window.addEventListener(

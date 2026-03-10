@@ -1,0 +1,340 @@
+.profile-avatar-shell {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+}
+
+.nav-avatar-shell {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+}
+
+.profile-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.details[data-company="etc-bio"] {
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.details[data-company="etc-bio"] > .section-headline {
+  padding: 0 12px;
+}
+
+.details-body {
+  width: 100%;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.details-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--details-grid-gap);
+}
+
+.detail-card {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--space-5);
+  font-family: "Fragment Mono", monospace;
+  font-size: 14px;
+  letter-spacing: -0.28px;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+
+.detail-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.details[data-company="etc-bio"] .detail-title {
+  padding: 0 12px;
+}
+
+.details[data-company="etc-bio"] .details-grid .detail-card:first-child .detail-title {
+  color: var(--etc-text-anchor);
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.details[data-company="etc-bio"] .detail-row {
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-transparent);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.details[data-company="etc-bio"] .talk-row:hover,
+.details[data-company="etc-bio"] .talk-row:focus-within {
+  background-color: var(--etc-row-hover-bg);
+  border-color: var(--etc-row-hover-border);
+}
+
+.detail-name {
+  flex: 1 1 auto;
+}
+
+.detail-meta {
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.talk-row {
+  align-items: flex-start;
+}
+
+.details[data-company="etc-bio"] a.talk-row,
+.details[data-company="etc-bio"] a.talk-row:visited,
+.details[data-company="etc-bio"] a.talk-row:hover,
+.details[data-company="etc-bio"] a.talk-row:focus-visible {
+  text-decoration: none;
+  color: inherit;
+}
+
+.talk-row + .talk-row {
+  margin-top: 0;
+}
+
+.details[data-company="etc-bio"] .talk-row .detail-meta {
+  margin-left: auto;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  line-height: 22px;
+  color: var(--etc-text-tertiary);
+}
+
+.talk-copy {
+  flex: 1 1 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.details[data-company="etc-bio"] .talk-title {
+  color: var(--etc-text-row-title);
+  font-weight: 500;
+}
+
+.details[data-company="etc-bio"] .talk-description {
+  color: var(--etc-text-body);
+  width: 100%;
+  max-width: 100%;
+}
+
+.details[data-company="etc-bio"] .talk-copy .talk-description + .talk-badge-row {
+  margin-top: 8px;
+}
+
+.details[data-company="etc-bio"] .talk-copy .inline-badge:not(.inline-badge--secondary) {
+  --inline-badge-fill: var(--etc-text-body);
+}
+
+.details[data-company="etc-bio"] .talk-copy .inline-badge.talk-badge--brand {
+  --inline-badge-fill: var(--brand-color);
+}
+
+.talk-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.talk-badge-row .inline-badge {
+  margin-right: 0;
+}
+
+.inline-badge__arrow {
+  display: inline-block;
+  margin-left: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.02em;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: baseline;
+  transform: translateY(0.01em);
+}
+
+.details[data-company="etc-bio"] .talk-link {
+  display: inline-block;
+  line-height: 22px;
+  vertical-align: top;
+  color: var(--etc-text-link-rest);
+}
+
+.details[data-company="etc-bio"] .talk-link:hover,
+.details[data-company="etc-bio"] .talk-link:focus-visible {
+  color: var(--etc-text-link-hover);
+}
+
+.awards-card {
+  width: 100%;
+  border-bottom: none;
+  color: var(--text-secondary);
+}
+
+.details[data-company="etc-bio"] .awards-card .detail-row {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.awards-card .detail-meta {
+  color: inherit;
+}
+
+.bio-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-5);
+  background: var(--brand-color);
+  min-height: 403px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.bio-footer-wave {
+  position: absolute;
+  top: -88px;
+  left: 0;
+  width: 100%;
+  height: 96px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bio-footer-wave-path {
+  fill: var(--brand-color);
+}
+
+.bio-content {
+  position: relative;
+  z-index: 1;
+  width: min(var(--content-max-width), calc(100% - (var(--layout-inline-padding) * 2)));
+  margin: 0 auto;
+  padding: calc(var(--space-5) * 2) 24px var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bio-heading {
+  margin: 0;
+  font-family: "Young Serif", serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.84px;
+  color: var(--text-inverse);
+}
+
+.bio-body,
+.bio-footnote,
+.bio-card,
+.bio-row {
+  font-family: "Fragment Mono", monospace;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.28px;
+  color: var(--text-inverse);
+}
+
+.bio-body,
+.bio-footnote {
+  margin: 0;
+}
+
+.bio-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.bio-card {
+  border-bottom: 1px solid var(--border-brand);
+  padding-bottom: var(--space-5);
+}
+
+.bio-card--wide {
+  grid-column: 1 / -1;
+}
+
+.bio-card .bio-body {
+  margin: 0;
+}
+
+.bio-card-title {
+  margin: 0 0 4px;
+  font: inherit;
+  color: var(--text-inverse);
+}
+
+.bio-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.bio-row > span:first-child {
+  flex: 1 1 auto;
+}
+
+.bio-row > span:last-child {
+  white-space: nowrap;
+  color: var(--text-inverse-muted);
+  text-align: right;
+}
+
+.bio-row-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-company-years-current .now-badge.inline-badge--after,
+.bio-row-year .now-badge.inline-badge--after {
+  margin-left: 0;
+}
+
+.bio-portrait {
+  position: absolute;
+  z-index: 3;
+  right: max(var(--layout-inline-padding), calc(50% - (var(--content-max-width) / 2) - 43px));
+  bottom: 0;
+  width: 132px;
+  height: 109px;
+  object-fit: contain;
+  object-position: bottom right;
+  pointer-events: none;
+}
+

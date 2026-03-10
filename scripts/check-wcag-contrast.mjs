@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 
-const css = fs.readFileSync("styles.css", "utf8");
+const css = fs.readFileSync("styles/tokens.css", "utf8");
 const rootMatch = css.match(/:root\s*\{([\s\S]*?)\n\}/);
 if (!rootMatch) {
-  console.error("Could not find :root block in styles.css");
+  console.error("Could not find :root block in styles/tokens.css");
   process.exit(1);
 }
 

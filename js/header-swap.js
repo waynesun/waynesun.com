@@ -19,33 +19,8 @@
   var companyCompactTriggerBelowNavPx = 24;
   var startupStartedAt = Date.now();
   var userScrolledMeaningfully = false;
-  var debugEnabled =
-    /(?:\?|&)videoDebug=1(?:&|$)/.test(window.location.search) ||
-    window.localStorage.getItem("videoDebug") === "1";
 
   var clearInitTimer = null;
-
-  var log = function () {
-    if (!debugEnabled || !window.console || typeof window.console.log !== "function") {
-      return;
-    }
-    var args = Array.prototype.slice.call(arguments);
-    args.unshift("[headerSwap]");
-    window.console.log.apply(window.console, args);
-  };
-
-  var getViewportSnapshot = function () {
-    var vv = window.visualViewport;
-    return {
-      scrollY: getScrollY(),
-      innerHeight: window.innerHeight || 0,
-      clientHeight: document.documentElement ? document.documentElement.clientHeight : 0,
-      vvHeight: vv ? Number(vv.height).toFixed(2) : null,
-      vvOffsetTop: vv ? Number(vv.offsetTop).toFixed(2) : null,
-      vvPageTop: vv ? Number(vv.pageTop).toFixed(2) : null,
-      visibility: document.visibilityState
-    };
-  };
 
   var getScrollY = function () {
     return window.scrollY || window.pageYOffset || 0;
@@ -65,18 +40,8 @@
   var maybeCorrectTopJitter = function () {
     var y = getScrollY();
     if (!shouldTreatAsTopJitter(y) || typeof window.scrollTo !== "function") {
-      if (debugEnabled) {
-        log("maybeCorrectTopJitter:skip", {
-          y: y,
-          shouldCorrect: shouldTreatAsTopJitter(y),
-          userScrolledMeaningfully: userScrolledMeaningfully,
-          elapsedMs: Date.now() - startupStartedAt,
-          hasHash: !!window.location.hash
-        }, getViewportSnapshot());
-      }
       return;
     }
-    log("maybeCorrectTopJitter:correct", { y: y }, getViewportSnapshot());
     window.scrollTo(0, 0);
   };
 
@@ -163,13 +128,6 @@
       applySolid(false);
     }
 
-    log("onScroll", {
-      rawY: rawY,
-      effectiveY: y,
-      isCompact: isCompact,
-      isSolid: isSolid,
-      userScrolledMeaningfully: userScrolledMeaningfully
-    });
   };
 
   if (backButton) {
@@ -188,51 +146,27 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () {
-    log("event:resize", getViewportSnapshot());
     recalcFirstCompanyHeaderTrigger();
     onScroll();
   });
   window.addEventListener("pageshow", function (event) {
     beginInitLock();
-    log("event:pageshow", {
-      persisted: !!(event && event.persisted)
-    }, getViewportSnapshot());
     maybeCorrectTopJitter();
     recalcFirstCompanyHeaderTrigger();
     onScroll();
     window.requestAnimationFrame(onScroll);
   });
-  window.addEventListener("pagehide", function (event) {
-    log("event:pagehide", {
-      persisted: !!(event && event.persisted)
-    }, getViewportSnapshot());
-  });
-  document.addEventListener("visibilitychange", function () {
-    log("event:visibilitychange", getViewportSnapshot());
-  });
 
-  if (window.visualViewport && typeof window.visualViewport.addEventListener === "function") {
-    window.visualViewport.addEventListener("resize", function () {
-      log("event:visualViewport.resize", getViewportSnapshot());
-    });
-    window.visualViewport.addEventListener("scroll", function () {
-      log("event:visualViewport.scroll", getViewportSnapshot());
-    });
-  }
-
-  log("init", getViewportSnapshot());
   beginInitLock();
   maybeCorrectTopJitter();
   recalcFirstCompanyHeaderTrigger();
   onScroll();
   window.requestAnimationFrame(function () {
-    log("raf:init", getViewportSnapshot());
     maybeCorrectTopJitter();
     recalcFirstCompanyHeaderTrigger();
     onScroll();
   });
   window.setTimeout(function () {
-    log("timeout:250ms", getViewportSnapshot());
     maybeCorrectTopJitter();
     recalcFirstCompanyHeaderTrigger();
     onScroll();

@@ -16,9 +16,7 @@
   var velocity = 0;
   var impulse = 0;
 
-  var clamp = function (value, min, max) {
-    return Math.min(max, Math.max(min, value));
-  };
+  var clamp = window.siteUtils.clamp;
 
   var isFooterActive = function () {
     var rect = footer.getBoundingClientRect();

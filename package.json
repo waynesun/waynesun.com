@@ -7,10 +7,12 @@
     "test:e2e": "playwright test",
     "check:color-literals": "./scripts/check-color-literals.sh",
     "check:wcag": "node scripts/check-wcag-contrast.mjs",
-    "check:all": "npm run check:color-literals && npm run check:wcag"
+    "check:all": "npm run check:color-literals && npm run check:wcag",
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.2",
+    "esbuild": "^0.27.3",
     "ffmpeg-static": "^5.3.0",
     "ffprobe-static": "^3.1.0",
     "sharp": "^0.34.5"

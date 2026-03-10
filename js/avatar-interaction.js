@@ -17,9 +17,7 @@
     return;
   }
 
-  var clamp = function (value, min, max) {
-    return Math.max(min, Math.min(max, value));
-  };
+  var clamp = window.siteUtils.clamp;
 
   var lerp = function (from, to, alpha) {
     return from + (to - from) * alpha;

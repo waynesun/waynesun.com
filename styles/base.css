@@ -1,0 +1,175 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background-color: var(--page-background);
+  background-image:
+    radial-gradient(var(--fx-noise-dot-light) 0.5px, transparent 0.5px),
+    radial-gradient(var(--fx-noise-dot-dark) 0.5px, transparent 0.5px);
+  background-size:
+    3px 3px,
+    4px 4px;
+  background-position:
+    0 0,
+    1px 1px;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a,
+a:visited,
+a:active {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-text-link-global-idle);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: var(--color-text-link-global-hover);
+}
+
+.bio-footer a,
+.bio-footer a:visited,
+.bio-footer a:active {
+  color: inherit;
+  text-decoration-color: var(--text-link-onbrand-underline);
+}
+
+.bio-footer a:hover,
+.bio-footer a:focus-visible {
+  text-decoration-color: var(--text-link-onbrand-underline-hover);
+}
+
+.project-description a,
+.project-description a:visited,
+.project-description a:active {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-text-link-global-idle);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: none;
+}
+
+.project-description a:hover,
+.project-description a:focus-visible {
+  text-decoration-color: var(--color-text-link-global-hover);
+}
+
+.inline-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--inline-badge-icon-gap);
+  height: var(--inline-badge-height);
+  margin-right: var(--inline-badge-gap);
+  padding-inline: var(--inline-badge-padding-inline);
+  border-radius: var(--inline-badge-radius);
+  background-color: var(--inline-badge-fill);
+  color: inherit;
+  font-family: "Fragment Mono", monospace;
+  font-size: var(--inline-badge-font-size);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--inline-badge-letter-spacing);
+  text-transform: uppercase;
+  vertical-align: baseline;
+  position: relative;
+  top: var(--inline-badge-baseline-shift);
+  white-space: nowrap;
+}
+
+.inline-badge:last-child {
+  margin-right: 0;
+}
+
+.inline-badge--after {
+  margin-left: var(--inline-badge-gap);
+  margin-right: 0;
+}
+
+.inline-badge--compact {
+  height: var(--inline-badge-height-compact);
+  padding-inline: var(--inline-badge-padding-inline-compact);
+  font-size: var(--inline-badge-font-size-compact);
+}
+
+.inline-badge--secondary {
+  --inline-badge-fill: transparent;
+  border: 0;
+  box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.inline-badge--secondary .inline-badge__icon,
+.inline-badge--secondary .inline-badge__label {
+  color: var(--inline-badge-secondary-text);
+}
+
+.inline-badge--secondary .inline-badge__label {
+  color: var(--inline-badge-secondary-text);
+}
+
+.inline-badge__icon {
+  width: var(--inline-badge-icon-size);
+  height: var(--inline-badge-icon-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--inline-badge-punched-text);
+}
+
+.inline-badge--compact .inline-badge__icon {
+  width: var(--inline-badge-icon-size-compact);
+  height: var(--inline-badge-icon-size-compact);
+}
+
+.inline-badge__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: currentColor;
+}
+
+.inline-badge__label {
+  display: inline-block;
+  color: var(--inline-badge-punched-text);
+}
+
+button {
+  transition:
+    background-image 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+button:not(:disabled):hover,
+button:not(:disabled):focus-visible {
+  background-image: linear-gradient(var(--button-hover-overlay), var(--button-hover-overlay));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
