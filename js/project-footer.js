@@ -114,7 +114,7 @@
       hasLiveCaseStudyContent(project, hasPublicLink) && isBoosterPackProject(project);
     var statusValue = getStatusValue(project, hasPublicLink);
     var actionLabel = hasLiveContent
-      ? project.getAttribute("data-action-label") || "Open booster pack"
+      ? project.getAttribute("data-action-label") || "See highlights"
       : project.getAttribute("data-action-label-disabled") || "WIP";
     var footer = document.createElement("div");
     footer.className = "project-copy-footer";

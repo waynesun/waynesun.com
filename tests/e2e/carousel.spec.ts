@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 const openBoosterModal = async (page: Page) => {
   await page.goto("/");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.getByRole("button", { name: /open booster pack/i }).first().click();
+  await page.getByRole("button", { name: /see highlights/i }).first().click();
   await expect(page.locator(".depth-blur-overlay")).toHaveClass(/is-open/);
   await expect(page.locator(".depth-highlight-card")).toHaveCount(6);
 };
@@ -188,7 +188,7 @@ test("closing and reopening resets to first selected card", async ({ page }) => 
   await page.keyboard.press("Escape");
   await expect(page.locator(".depth-blur-overlay")).not.toHaveClass(/is-open/);
 
-  await page.getByRole("button", { name: /open booster pack/i }).first().click();
+  await page.getByRole("button", { name: /see highlights/i }).first().click();
   await expect(page.locator(".depth-blur-overlay")).toHaveClass(/is-open/);
   await expect.poll(async () => getIndices(page)).toEqual({ selected: 0, focused: 0 });
 });
