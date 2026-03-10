@@ -9,6 +9,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, '..');
 const srcDir = path.join(rootDir, 'assets', 'video-src');
 const outDir = path.join(rootDir, 'assets', 'video-optimized');
+const indexHtmlPath = path.join(rootDir, 'index.html');
 
 const acceptedInputPattern = /\.(mp4|mov|m4v|mkv|webm)$/i;
 const ffmpegBin = process.env.FFMPEG_BIN || ffmpegStatic || 'ffmpeg';
@@ -197,6 +198,66 @@ async function emptyDir(dirPath) {
   );
 }
 
+async function pickUniqueInputsByBase(inputPaths) {
+  const byBase = new Map();
+
+  for (const inputPath of inputPaths) {
+    const baseName = path.basename(inputPath, path.extname(inputPath));
+    const stat = await fs.stat(inputPath);
+    const current = byBase.get(baseName);
+    if (!current || stat.mtimeMs > current.mtimeMs) {
+      byBase.set(baseName, { inputPath, mtimeMs: stat.mtimeMs });
+    }
+  }
+
+  const selected = Array.from(byBase.values())
+    .map((entry) => entry.inputPath)
+    .sort();
+
+  const skipped = inputPaths.filter((inputPath) => !selected.includes(inputPath));
+  if (skipped.length > 0) {
+    console.warn('\nSkipped duplicate base-name inputs (keeping newest per base):');
+    for (const skippedPath of skipped) {
+      console.warn(`- ${path.basename(skippedPath)}`);
+    }
+  }
+
+  return selected;
+}
+
+async function refactorIndexVideoRefsIfNeeded(processedBaseNames) {
+  if (processedBaseNames.size !== 1) return;
+  const nextBase = Array.from(processedBaseNames)[0];
+
+  let html = '';
+  try {
+    html = await fs.readFile(indexHtmlPath, 'utf8');
+  } catch {
+    return;
+  }
+
+  const currentBases = new Set();
+  const existingBaseRegex =
+    /\.\/assets\/video-optimized\/([a-z0-9][a-z0-9_-]*)-(?:poster|mobile-(?:h265|h264|vp9)|desktop-(?:h265|h264|vp9))\.(?:jpg|mp4|webm)/gi;
+  for (const match of html.matchAll(existingBaseRegex)) {
+    if (match[1]) currentBases.add(match[1]);
+  }
+
+  if (currentBases.size !== 1) return;
+  const currentBase = Array.from(currentBases)[0];
+  if (currentBase === nextBase) return;
+
+  const sourcePattern = new RegExp(
+    `(\\.\\/assets\\/video-optimized\\/)${currentBase}(-(?:poster|mobile-(?:h265|h264|vp9)|desktop-(?:h265|h264|vp9))\\.(?:jpg|mp4|webm))`,
+    'g',
+  );
+  const updated = html.replace(sourcePattern, `$1${nextBase}$2`);
+  if (updated !== html) {
+    await fs.writeFile(indexHtmlPath, updated, 'utf8');
+    console.log(`Refactored video references in index.html: ${currentBase} -> ${nextBase}`);
+  }
+}
+
 async function bytesOf(filePath) {
   const stat = await fs.stat(filePath);
   return stat.size;
@@ -372,10 +433,11 @@ if (!options.keepExisting) {
 }
 
 const srcEntries = await fs.readdir(srcDir, { withFileTypes: true });
-const inputFiles = srcEntries
+const candidateInputFiles = srcEntries
   .filter((entry) => entry.isFile() && acceptedInputPattern.test(entry.name))
   .map((entry) => path.join(srcDir, entry.name))
   .sort();
+const inputFiles = await pickUniqueInputsByBase(candidateInputFiles);
 
 if (inputFiles.length === 0) {
   console.error(`No source videos found in ${srcDir}.`);
@@ -385,12 +447,14 @@ if (inputFiles.length === 0) {
 
 let sourceBytesTotal = 0;
 const records = [];
+const processedBaseNames = new Set();
 
 for (const inputPath of inputFiles) {
   const sourceBytes = await bytesOf(inputPath);
   sourceBytesTotal += sourceBytes;
   const mediaInfo = await getMediaInfo(inputPath);
   const baseName = path.basename(inputPath, path.extname(inputPath));
+  processedBaseNames.add(baseName);
   const includeAudio = !options.noAudio && mediaInfo.hasAudio;
 
   console.log(`\nProcessing ${path.basename(inputPath)} (${mediaInfo.durationSec.toFixed(2)}s)`);
@@ -505,6 +569,8 @@ for (const inputPath of inputFiles) {
     sourceBytes,
   });
 }
+
+await refactorIndexVideoRefsIfNeeded(processedBaseNames);
 
 const summaryLines = [];
 let totalOutputBytes = 0;
