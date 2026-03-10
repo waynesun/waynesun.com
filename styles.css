@@ -1985,7 +1985,7 @@ body.is-depth-blur-open {
   inset: 0;
   z-index: 140;
   --highlight-card-width: clamp(208px, 28vw, 332px);
-  --highlight-card-pad-inline: clamp(14px, calc(var(--highlight-card-width) * 0.072), 24px);
+  --highlight-card-pad-inline: clamp(14px, calc(var(--highlight-card-width) * 0.072), 20px);
   --highlight-card-pad-top: clamp(14px, calc(var(--highlight-card-width) * 0.06), 20px);
   --highlight-card-pad-bottom: clamp(14px, calc(var(--highlight-card-width) * 0.072), 24px);
   --highlight-card-eyebrow-size: clamp(10px, calc(var(--highlight-card-width) * 0.033), 11px);

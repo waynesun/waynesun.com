@@ -11,26 +11,26 @@
     {
       optimizedBaseName: "ui3-card-3",
       eyebrow: "SPEED + SCALE",
-      headline: "We adapted UI3 to support Figma\u2019s next generation of products while in development",
+      headline: "As we built, we adapted UI3 to support Figma\u2019s next generation of products",
       footer: "TY Natasha, Jenny, Khalil, Keeyen, Jordan, Marco, Giorgio, Joel, NJ",
     },
     {
       optimizedBaseName: "ui3-card-1",
       eyebrow: "QUALITY + SPEED",
-      headline: "We transitioned over 24 properties panel flyouts in Editor",
+      headline: "We converted over 24 properties panel flyouts in Design Editor",
       footer: "TY Joel, Marcin, Tim",
     },
     {
       optimizedBaseName: "ui3-card-2",
       eyebrow: "QUALITY + SCALE",
       headline:
-        "We touched up a lot of \u2018invisible details\u2019 and molded them into system standards in our exhaustive UI3 push",
+        "We touched up a lot of \u2018invisible details\u2019 and turned them into system standards in our exhaustive UI3 push",
       footer: "TY Ryhan",
     },
     {
       optimizedBaseName: "ui3-card-4",
       eyebrow: "QUALITY",
-      headline: "I revisited a lot of deep corners of Figma and refreshed them in the process",
+      headline: "We modernized a lot of surfaces to support UI3",
       footer: "TY Tim, Joel, Ryhan",
     },
     {
