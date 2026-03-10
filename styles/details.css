@@ -172,6 +172,14 @@
 
 .talk-badge-row .inline-badge {
   margin-right: 0;
+  height: 20px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  top: 0;
+}
+
+.talk-badge-row .inline-badge__label {
+  line-height: 1;
 }
 
 .inline-badge__arrow {
@@ -273,6 +281,38 @@
   margin: 0;
 }
 
+.bio-footnote-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bio-footnote-separator {
+  opacity: 0.82;
+}
+
+.bio-resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bio-resume-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  height: 20px;
+  padding: 0 10px;
+  background: #111;
+  color: #ffd64a;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
 .bio-grid {
   width: 100%;
   display: grid;
@@ -337,4 +377,3 @@
   object-position: bottom right;
   pointer-events: none;
 }
-

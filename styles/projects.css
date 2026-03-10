@@ -148,6 +148,18 @@
   margin-right: 0;
 }
 
+.now-badge.inline-badge--compact {
+  height: 20px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  top: 0;
+}
+
+.now-badge .inline-badge__label {
+  line-height: 1;
+}
+
 .now-badge--yellow {
   --inline-badge-fill: var(--lum-dark-100);
   --inline-badge-punched-text: var(--color-border-accent-brand);
@@ -635,4 +647,3 @@
   align-items: center;
   color: var(--color-text-on-dark-primary);
 }
-
