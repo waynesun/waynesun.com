@@ -164,43 +164,67 @@ body.is-depth-blur-open {
   width: 100%;
   padding: 0 calc(var(--highlight-grid-inset) + var(--highlight-edge-inset));
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 4px;
   pointer-events: auto;
   cursor: zoom-out;
 }
 
 .depth-blur-overlay-nav-button {
-  width: 40px;
-  min-width: 40px;
-  height: 40px;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
   padding: 0;
-  border: 1px solid var(--color-border-overlay-control);
-  border-radius: 0;
-  background: var(--color-surface-overlay-control-default);
-  color: var(--color-text-on-dark-primary);
-  font-family: "Fragment Mono", monospace;
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
   display: grid;
   place-items: center;
   cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
   background-image: none !important;
+}
+
+.depth-blur-overlay-nav-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+  transform: scale(1);
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 140ms ease,
+    opacity 140ms ease;
 }
 
 .depth-blur-overlay-nav-button:hover,
 .depth-blur-overlay-nav-button:focus-visible {
-  border-color: var(--color-border-overlay-control-hover);
-  background: var(--color-surface-overlay-control-hover);
+  transform: translateY(-1px);
   outline: none;
 }
 
+.depth-blur-overlay-nav-button:hover .depth-blur-overlay-nav-icon,
+.depth-blur-overlay-nav-button:focus-visible .depth-blur-overlay-nav-icon {
+  filter: brightness(1.1);
+  outline: none;
+}
+
+.depth-blur-overlay-nav-button.is-nav-pressed .depth-blur-overlay-nav-icon {
+  transform: scale(0.86);
+  filter: brightness(0.94);
+  transition-duration: 60ms, 100ms, 100ms;
+}
+
 .depth-blur-overlay-nav-button:disabled {
-  opacity: 0.38;
+  opacity: 0.5;
   cursor: default;
-  border-color: var(--color-border-overlay-control-disabled);
-  background: var(--color-surface-overlay-control-disabled);
+  transform: none;
+}
+
+.depth-blur-overlay-nav-button:disabled .depth-blur-overlay-nav-icon {
+  filter: saturate(0.7);
 }
 
 .depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-nav-button {
@@ -453,33 +477,42 @@ body.is-depth-blur-open {
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%);
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
-  background: var(--color-surface-inverse);
-  color: var(--color-text-on-light-primary);
-  font-family: "Fragment Mono", monospace;
-  font-size: 16px;
-  line-height: 1;
+  background: transparent;
   cursor: pointer;
+  transform-origin: 50% 50%;
   background-image: none !important;
   will-change: transform;
   transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    transform 140ms ease;
+    transform 140ms ease,
+    filter 140ms ease;
 }
 
 .depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-close {
-  animation: depthCloseButtonIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: depthCloseButtonSpin 680ms linear both;
   animation-delay: 0s;
 }
 
-.depth-blur-overlay-close:hover,
-.depth-blur-overlay-close:focus-visible {
-  background: var(--color-surface-inverse-hover);
+.depth-blur-overlay-close-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-close-icon {
+  animation: depthCloseIconSpring 320ms linear both;
+}
+
+.depth-blur-overlay.is-open:not(.is-closing):not(.is-opening) .depth-blur-overlay-close:hover,
+.depth-blur-overlay.is-open:not(.is-closing):not(.is-opening) .depth-blur-overlay-close:focus-visible {
   transform: translateX(-50%) scale(1.02);
+  filter: brightness(1.1);
   outline: none;
   background-image: none !important;
 }
@@ -488,12 +521,59 @@ body.is-depth-blur-open {
   transform: translateX(-50%) scale(0.98);
 }
 
-@keyframes depthCloseButtonIn {
+.depth-blur-overlay-close.is-close-pressed {
+  transform: translateX(-50%) scale(0.94);
+}
+
+@keyframes depthCloseButtonSpin {
   0% {
-    transform: translateX(-50%) scale(0);
+    transform: translateX(-50%) rotate(-456deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) rotate(-137deg);
+    opacity: 1;
+  }
+  84% {
+    transform: translateX(-50%) rotate(-28deg);
+    opacity: 1;
   }
   100% {
+    transform: translateX(-50%) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes depthCloseIconSpring {
+  0% {
+    transform: scale(0);
+  }
+  68% {
+    transform: scale(1.08);
+  }
+  84% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-close {
+    animation: none;
     transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+
+  .depth-blur-overlay-close,
+  .depth-blur-overlay-close-icon {
+    transition: none;
+  }
+
+  .depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-close-icon {
+    animation: none;
+    transform: scale(1);
   }
 }
 

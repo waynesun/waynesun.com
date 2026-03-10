@@ -72,6 +72,7 @@
     didTrackDrag: false,
     suppressScrollSync: false,
     suppressScrollSyncTimer: 0,
+    escapeClosePending: false,
   };
 
   var resetActionControlStates = function () {
@@ -309,6 +310,32 @@
     } catch (error) {
       target.focus();
     }
+  };
+
+  var setNavButtonPressed = function (button, isPressed) {
+    if (!button) {
+      return;
+    }
+
+    if (button.disabled) {
+      button.classList.remove("is-nav-pressed");
+      return;
+    }
+
+    button.classList.toggle("is-nav-pressed", Boolean(isPressed));
+  };
+
+  var releaseNavButtons = function () {
+    setNavButtonPressed(blurOverlayState.prevButton, false);
+    setNavButtonPressed(blurOverlayState.nextButton, false);
+  };
+
+  var setCloseButtonPressed = function (isPressed) {
+    if (!blurOverlayState.closeButton) {
+      return;
+    }
+
+    blurOverlayState.closeButton.classList.toggle("is-close-pressed", Boolean(isPressed));
   };
 
   var isEditableElement = function (element) {
@@ -738,7 +765,19 @@
     }
 
     var currentIndex = blurOverlayState.currentCardIndex;
-    scrollToCardIndex(currentIndex + direction, "auto", shouldFocusCard);
+    var cards = blurOverlayState.track.children;
+    if (!cards.length) {
+      return;
+    }
+
+    var nextIndex = currentIndex + direction;
+    if (nextIndex < 0) {
+      nextIndex = 0;
+    } else if (nextIndex > cards.length - 1) {
+      nextIndex = cards.length - 1;
+    }
+
+    scrollToCardIndex(nextIndex, "auto", shouldFocusCard);
   };
 
   var closeBlurOverlay = function () {
@@ -768,8 +807,12 @@
 
     if (blurOverlayState.isKeyListenerAttached) {
       document.removeEventListener("keydown", onBlurOverlayKeydown);
+      document.removeEventListener("keyup", onBlurOverlayKeyup);
       blurOverlayState.isKeyListenerAttached = false;
     }
+    releaseNavButtons();
+    setCloseButtonPressed(false);
+    blurOverlayState.escapeClosePending = false;
 
     resetActionControlStates();
 
@@ -805,7 +848,11 @@
       if (!blurOverlayState.isOpen) {
         return;
       }
-      closeBlurOverlay();
+      event.preventDefault();
+      if (!event.repeat) {
+        setCloseButtonPressed(true);
+        blurOverlayState.escapeClosePending = true;
+      }
       return;
     }
 
@@ -835,12 +882,14 @@
 
     if (event.key === "ArrowRight") {
       event.preventDefault();
+      setNavButtonPressed(blurOverlayState.nextButton, true);
       navigateTrackByCard(1, true);
       return;
     }
 
     if (event.key === "ArrowLeft") {
       event.preventDefault();
+      setNavButtonPressed(blurOverlayState.prevButton, true);
       navigateTrackByCard(-1, true);
       return;
     }
@@ -854,6 +903,31 @@
     if (event.key === "End") {
       event.preventDefault();
       navigateTrackByCard(HIGHLIGHT_CARD_COUNT, true);
+    }
+  };
+
+  var onBlurOverlayKeyup = function (event) {
+    if (!blurOverlayState.isOpen) {
+      return;
+    }
+
+    if (event.key === "Escape") {
+      var shouldClose = blurOverlayState.escapeClosePending;
+      setCloseButtonPressed(false);
+      blurOverlayState.escapeClosePending = false;
+      if (shouldClose) {
+        closeBlurOverlay();
+      }
+      return;
+    }
+
+    if (event.key === "ArrowRight") {
+      setNavButtonPressed(blurOverlayState.nextButton, false);
+      return;
+    }
+
+    if (event.key === "ArrowLeft") {
+      setNavButtonPressed(blurOverlayState.prevButton, false);
     }
   };
 
@@ -874,7 +948,12 @@
     closeButton.type = "button";
     closeButton.className = "depth-blur-overlay-close";
     closeButton.setAttribute("aria-label", "Close highlights overlay");
-    closeButton.textContent = "X";
+    var closeIcon = document.createElement("img");
+    closeIcon.className = "depth-blur-overlay-close-icon";
+    closeIcon.src = "./assets/icons/ico-close.svg";
+    closeIcon.alt = "";
+    closeIcon.setAttribute("aria-hidden", "true");
+    closeButton.appendChild(closeIcon);
 
     var content = document.createElement("div");
     content.className = "depth-blur-overlay-content";
@@ -901,16 +980,26 @@
     prevButton.className = "depth-blur-overlay-nav-button";
     prevButton.setAttribute("aria-label", "Previous highlight card");
     prevButton.setAttribute("aria-controls", track.id);
-    prevButton.textContent = "\u2039";
     prevButton.style.setProperty("--nav-button-index", "0");
+    var prevIcon = document.createElement("img");
+    prevIcon.className = "depth-blur-overlay-nav-icon depth-blur-overlay-nav-icon--prev";
+    prevIcon.src = "./assets/icons/ico-back.svg";
+    prevIcon.alt = "";
+    prevIcon.setAttribute("aria-hidden", "true");
+    prevButton.appendChild(prevIcon);
 
     var nextButton = document.createElement("button");
     nextButton.type = "button";
     nextButton.className = "depth-blur-overlay-nav-button";
     nextButton.setAttribute("aria-label", "Next highlight card");
     nextButton.setAttribute("aria-controls", track.id);
-    nextButton.textContent = "\u203a";
     nextButton.style.setProperty("--nav-button-index", "1");
+    var nextIcon = document.createElement("img");
+    nextIcon.className = "depth-blur-overlay-nav-icon depth-blur-overlay-nav-icon--next";
+    nextIcon.src = "./assets/icons/ico-forward.svg";
+    nextIcon.alt = "";
+    nextIcon.setAttribute("aria-hidden", "true");
+    nextButton.appendChild(nextIcon);
 
     nav.appendChild(prevButton);
     nav.appendChild(nextButton);
@@ -1023,6 +1112,50 @@
     };
     track.addEventListener("pointerup", onTrackPointerRelease);
     track.addEventListener("pointercancel", onTrackPointerRelease);
+    var bindNavButtonPressEvents = function (button) {
+      if (!button) {
+        return;
+      }
+
+      button.addEventListener("pointerdown", function (event) {
+        if (event.button !== 0) {
+          return;
+        }
+        setNavButtonPressed(button, true);
+      });
+      button.addEventListener("pointerup", function () {
+        setNavButtonPressed(button, false);
+      });
+      button.addEventListener("pointercancel", function () {
+        setNavButtonPressed(button, false);
+      });
+      button.addEventListener("pointerleave", function () {
+        setNavButtonPressed(button, false);
+      });
+      button.addEventListener("blur", function () {
+        setNavButtonPressed(button, false);
+      });
+    };
+    bindNavButtonPressEvents(prevButton);
+    bindNavButtonPressEvents(nextButton);
+    closeButton.addEventListener("pointerdown", function (event) {
+      if (event.button !== 0) {
+        return;
+      }
+      setCloseButtonPressed(true);
+    });
+    closeButton.addEventListener("pointerup", function () {
+      setCloseButtonPressed(false);
+    });
+    closeButton.addEventListener("pointercancel", function () {
+      setCloseButtonPressed(false);
+    });
+    closeButton.addEventListener("pointerleave", function () {
+      setCloseButtonPressed(false);
+    });
+    closeButton.addEventListener("blur", function () {
+      setCloseButtonPressed(false);
+    });
     track.addEventListener("click", function (event) {
       if (blurOverlayState.didTrackDrag) {
         blurOverlayState.didTrackDrag = false;
@@ -1098,6 +1231,7 @@
 
     if (!blurOverlayState.isKeyListenerAttached) {
       document.addEventListener("keydown", onBlurOverlayKeydown);
+      document.addEventListener("keyup", onBlurOverlayKeyup);
       blurOverlayState.isKeyListenerAttached = true;
     }
 
