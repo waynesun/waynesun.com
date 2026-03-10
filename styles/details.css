@@ -281,21 +281,21 @@
   margin: 0;
 }
 
-.bio-footnote-main {
+.bio-resume-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  margin-top: 12px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
-.bio-footnote-separator {
-  opacity: 0.82;
-}
-
-.bio-resume-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.bio-resume-cta:hover,
+.bio-resume-cta:focus-visible {
+  color: inherit;
+  text-decoration-thickness: 1px;
 }
 
 .bio-resume-badge {
