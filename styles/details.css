@@ -300,8 +300,14 @@
 
 .bio-resume-link-text {
   text-decoration: underline;
+  text-decoration-color: var(--text-link-onbrand-underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+}
+
+.bio-resume-cta:hover .bio-resume-link-text,
+.bio-resume-cta:focus-visible .bio-resume-link-text {
+  text-decoration-color: var(--text-link-onbrand-underline-hover);
 }
 
 .bio-resume-badge {
