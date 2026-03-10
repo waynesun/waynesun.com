@@ -1986,6 +1986,7 @@ body.is-depth-blur-open {
   z-index: 140;
   --highlight-card-width: clamp(208px, 28vw, 332px);
   --highlight-track-gap: 24px;
+  --highlight-focus-overscan: 12px;
   --highlight-grid-inset: max(16px, calc((100vw - min(var(--content-max-width), calc(100vw - 40px))) / 2));
   background: transparent;
   opacity: 0;
@@ -2007,8 +2008,8 @@ body.is-depth-blur-open {
   inset: 0;
   background: var(--color-surface-scrim);
   opacity: 0;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   z-index: 0;
   pointer-events: none;
   will-change: opacity;
@@ -2019,7 +2020,7 @@ body.is-depth-blur-open {
 
 .depth-blur-overlay.is-opening::before,
 .depth-blur-overlay.is-open::before {
-  opacity: 1;
+  opacity: 0.95;
 }
 
 .depth-blur-overlay.is-opening,
@@ -2105,12 +2106,13 @@ body.is-depth-blur-open {
   gap: var(--highlight-track-gap);
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 32px var(--highlight-grid-inset);
+  padding: 32px calc(var(--highlight-grid-inset) + var(--highlight-focus-overscan));
   margin: -32px 0;
   pointer-events: auto;
   cursor: zoom-out;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  scroll-behavior: smooth;
 }
 
 .depth-blur-overlay-track::-webkit-scrollbar {
@@ -2188,7 +2190,7 @@ body.is-depth-blur-open {
     opacity: 1;
   }
   to {
-    transform: translateY(12px);
+    transform: translateY(-12px);
     opacity: 0;
   }
 }
@@ -2210,7 +2212,7 @@ body.is-depth-blur-open {
     opacity: 1;
   }
   to {
-    transform: translate(-50%, 8px);
+    transform: translate(-50%, 12px);
     opacity: 0;
   }
 }
@@ -2227,16 +2229,18 @@ body.is-depth-blur-open {
   flex: 0 0 var(--highlight-card-width);
   aspect-ratio: 4 / 5;
   min-height: 0;
-  border-radius: 12px;
-  border: 0;
+  border-radius: 15px;
+  border: 2px solid transparent;
   background: var(--color-surface-inverse);
   box-shadow: none;
-  padding: 24px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
   gap: 0;
+  overflow: hidden;
+  position: relative;
   transform: translate3d(var(--card-enter-from-x), var(--card-enter-from-y), -4px)
     rotateX(var(--card-enter-rotate-x))
     rotateY(var(--card-enter-rotate-y))
@@ -2245,8 +2249,127 @@ body.is-depth-blur-open {
   transform-origin: var(--card-enter-origin-x) var(--card-enter-origin-y);
   opacity: 0;
   backface-visibility: hidden;
-  will-change: transform, opacity;
+  scale: 1;
+  transition: scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, opacity, scale;
   cursor: default;
+}
+
+.depth-highlight-card.is-selected,
+.depth-highlight-card:focus-visible {
+  border-color: var(--color-border-accent-brand);
+  outline: none;
+}
+
+.depth-blur-overlay-track.is-hovering-card .depth-highlight-card.is-selected:not(.is-focused) {
+  border-color: rgba(235, 181, 10, 0.4);
+}
+
+.depth-highlight-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.depth-highlight-card.is-focused {
+  scale: 1.05;
+}
+
+.depth-highlight-card-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.depth-highlight-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.depth-highlight-card-copy {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  color: #313949;
+  pointer-events: none;
+}
+
+.depth-highlight-card-copy--top {
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 20px 24px 24px;
+  background: linear-gradient(180deg, rgba(245, 245, 245, 0.92) 0%, rgba(245, 245, 245, 0) 100%);
+}
+
+.depth-highlight-card-copy--bottom {
+  bottom: 0;
+  padding: 24px 24px 16px;
+  background: linear-gradient(0deg, rgba(245, 245, 245, 0.92) 0%, rgba(245, 245, 245, 0) 100%);
+}
+
+.depth-highlight-card-eyebrow {
+  margin: 0;
+  font-family: "Fragment Mono", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.22px;
+}
+
+.depth-highlight-card-headline {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: -0.21px;
+}
+
+.depth-highlight-card-footer {
+  margin: 0;
+  font-family: "Fragment Mono", monospace;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.28px;
+}
+
+.depth-highlight-card--dark {
+  background: #000000;
+}
+
+.depth-highlight-card--dark .depth-highlight-card-copy {
+  color: #f5f5f5;
+}
+
+.depth-highlight-card--dark .depth-highlight-card-copy--top {
+  background: none;
+}
+
+.depth-highlight-card--dark .depth-highlight-card-copy--bottom {
+  background: none;
+}
+
+.depth-highlight-card--blue {
+  background: #4d4cf5;
+}
+
+.depth-highlight-card--blue .depth-highlight-card-copy {
+  color: #f5f5f5;
+}
+
+.depth-highlight-card--blue .depth-highlight-card-copy--top {
+  background: none;
+}
+
+.depth-highlight-card--blue .depth-highlight-card-copy--bottom {
+  background: none;
 }
 
 .depth-blur-overlay.is-open:not(.is-closing) .depth-highlight-card {
@@ -2339,6 +2462,7 @@ body.is-depth-blur-open {
   .depth-blur-overlay {
     --highlight-card-width: min(72vw, 320px);
     --highlight-track-gap: 16px;
+    --highlight-focus-overscan: 10px;
     --highlight-grid-inset: 16px;
   }
 
@@ -2870,6 +2994,12 @@ body.is-depth-blur-open {
   .depth-highlight-card {
     transform: none;
     opacity: 1;
+    scale: 1;
+    transition: none;
+  }
+
+  .depth-highlight-card.is-focused {
+    scale: 1;
   }
 
   .scroll-prompt-arrow {

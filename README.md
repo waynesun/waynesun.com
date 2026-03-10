@@ -45,6 +45,9 @@ npm run check:color-literals
 # Check WCAG contrast ratios
 npm run check:wcag
 
+# Run end-to-end carousel interaction tests
+npm run test:e2e
+
 # Run all checks
 npm run check:all
 ```

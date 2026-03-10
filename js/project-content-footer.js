@@ -1,5 +1,48 @@
 (function () {
-  var HIGHLIGHT_CARD_COUNT = 5;
+  var BOOSTER_PACK_IMAGES = [
+    {
+      optimizedBaseName: "ui3-card-5",
+      eyebrow: "SPEED + SCALE",
+      headline:
+        "It took us about 6 months to complete UI3 + align it with our new product launches at Config 2024",
+      footer: "",
+      theme: "dark",
+    },
+    {
+      optimizedBaseName: "ui3-card-3",
+      eyebrow: "SPEED + SCALE",
+      headline: "We adapted UI3 to support Figma\u2019s next generation of products while in development",
+      footer: "TY Natasha, Jenny, Khalil, Keeyen, Jordan, Marco, Giorgio, Joel, NJ",
+    },
+    {
+      optimizedBaseName: "ui3-card-1",
+      eyebrow: "QUALITY + SPEED",
+      headline: "We transitioned over 24 properties panel flyouts in Editor",
+      footer: "TY Joel, Marcin, Tim",
+    },
+    {
+      optimizedBaseName: "ui3-card-2",
+      eyebrow: "QUALITY + SCALE",
+      headline:
+        "We touched up a lot of \u2018invisible details\u2019 and molded them into system standards in our exhaustive UI3 push",
+      footer: "TY Ryhan",
+    },
+    {
+      optimizedBaseName: "ui3-card-4",
+      eyebrow: "QUALITY",
+      headline: "I revisited a lot of deep corners of Figma and refreshed them in the process",
+      footer: "TY Tim, Joel, Ryhan",
+    },
+    {
+      optimizedBaseName: "ui3-card-6",
+      eyebrow: "SCALE",
+      headline:
+        "Figma\u2019s design system was born out of this work. We branded it after libraries in your local community",
+      footer: "",
+      theme: "blue",
+    },
+  ];
+  var HIGHLIGHT_CARD_COUNT = BOOSTER_PACK_IMAGES.length;
   var CLOSE_FADE_FALLBACK_MS = 760;
   var blurOverlayState = {
     overlay: null,
@@ -8,6 +51,7 @@
     nextButton: null,
     title: null,
     track: null,
+    status: null,
     activeTrigger: null,
     previousFocus: null,
     inertSiblings: [],
@@ -18,6 +62,10 @@
     phase: "closed",
     scrollLockPaddingRight: "",
     sourceRect: null,
+    currentCardIndex: 0,
+    hoveredCardIndex: -1,
+    lastAnnouncedIndex: -1,
+    hasPointerMovedInTrack: false,
   };
 
   var disabledActionTooltipState = {
@@ -48,11 +96,22 @@
     return titleText || "Untitled Project";
   };
 
-  var createHighlightCard = function (projectTitle, index, totalCount) {
+  var createHighlightCard = function (projectTitle, index, totalCount, imageMeta) {
     var card = document.createElement("article");
+    var inner = document.createElement("div");
     var orderLabel = "Card " + (index + 1) + " of " + totalCount;
+    var optimizedBasePath =
+      "./assets/optimized/boosterpacks/" + imageMeta.optimizedBaseName + "-760";
     card.className = "depth-highlight-card";
-    card.setAttribute("aria-label", projectTitle + " " + orderLabel);
+    if (imageMeta.theme) {
+      card.classList.add("depth-highlight-card--" + imageMeta.theme);
+    }
+    card.setAttribute("data-card-index", String(index));
+    card.setAttribute("role", "group");
+    card.setAttribute("aria-roledescription", "slide");
+    card.setAttribute("aria-label", "Card " + (index + 1) + " of " + totalCount);
+    card.tabIndex = -1;
+    card.setAttribute("data-project-title", projectTitle);
     card.style.setProperty("--card-stagger-index", String(index));
     card.style.setProperty("--card-enter-from-x", "0px");
     card.style.setProperty("--card-enter-from-y", "24px");
@@ -62,12 +121,59 @@
     card.style.setProperty("--card-enter-scale", "0.955");
     card.style.setProperty("--card-enter-origin-x", "50%");
     card.style.setProperty("--card-enter-origin-y", "50%");
+    inner.className = "depth-highlight-card-inner";
 
-    var description = document.createElement("p");
-    description.className = "depth-highlight-card-description";
-    description.textContent = orderLabel + " \u2022 description goes here";
+    if (!imageMeta.hideImage) {
+      var picture = document.createElement("picture");
+      picture.className = "depth-highlight-card-picture";
 
-    card.appendChild(description);
+      var avifSource = document.createElement("source");
+      avifSource.type = "image/avif";
+      avifSource.srcset = optimizedBasePath + ".avif";
+
+      var webpSource = document.createElement("source");
+      webpSource.type = "image/webp";
+      webpSource.srcset = optimizedBasePath + ".webp";
+
+      var image = document.createElement("img");
+      image.className = "depth-highlight-card-image";
+      image.src = optimizedBasePath + ".jpg";
+      image.alt = projectTitle + " " + orderLabel;
+      image.decoding = "async";
+      image.loading = index === 0 ? "eager" : "lazy";
+      picture.appendChild(avifSource);
+      picture.appendChild(webpSource);
+      picture.appendChild(image);
+      inner.appendChild(picture);
+    }
+
+    var topContent = document.createElement("div");
+    topContent.className = "depth-highlight-card-copy depth-highlight-card-copy--top";
+
+    var eyebrow = document.createElement("p");
+    eyebrow.className = "depth-highlight-card-eyebrow";
+    eyebrow.textContent = imageMeta.eyebrow;
+
+    var headline = document.createElement("p");
+    headline.className = "depth-highlight-card-headline";
+    headline.textContent = imageMeta.headline;
+
+    topContent.appendChild(eyebrow);
+    topContent.appendChild(headline);
+    inner.appendChild(topContent);
+
+    if (imageMeta.footer) {
+      var bottomContent = document.createElement("div");
+      bottomContent.className = "depth-highlight-card-copy depth-highlight-card-copy--bottom";
+
+      var footer = document.createElement("p");
+      footer.className = "depth-highlight-card-footer";
+      footer.textContent = imageMeta.footer;
+
+      bottomContent.appendChild(footer);
+      inner.appendChild(bottomContent);
+    }
+    card.appendChild(inner);
     return card;
   };
 
@@ -120,31 +226,6 @@
     blurOverlayState.inertSiblings = [];
   };
 
-  var getNearestCardIndex = function () {
-    if (!blurOverlayState.track) {
-      return 0;
-    }
-
-    var cards = blurOverlayState.track.children;
-    if (!cards.length) {
-      return 0;
-    }
-
-    var targetLeft = blurOverlayState.track.scrollLeft;
-    var nearestIndex = 0;
-    var nearestDistance = Number.POSITIVE_INFINITY;
-
-    for (var i = 0; i < cards.length; i += 1) {
-      var distance = Math.abs(cards[i].offsetLeft - targetLeft);
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearestIndex = i;
-      }
-    }
-
-    return nearestIndex;
-  };
-
   var updateNavButtons = function () {
     if (!blurOverlayState.track || !blurOverlayState.prevButton || !blurOverlayState.nextButton) {
       return;
@@ -157,9 +238,108 @@
       return;
     }
 
-    var index = getNearestCardIndex();
+    var index = blurOverlayState.currentCardIndex;
     blurOverlayState.prevButton.disabled = index <= 0;
     blurOverlayState.nextButton.disabled = index >= total - 1;
+  };
+
+  var updateActiveCardState = function () {
+    if (!blurOverlayState.track) {
+      return;
+    }
+
+    var cards = blurOverlayState.track.children;
+    if (!cards.length) {
+      return;
+    }
+
+    var activeIndex = blurOverlayState.currentCardIndex;
+    var visualIndex =
+      blurOverlayState.hoveredCardIndex > -1 ? blurOverlayState.hoveredCardIndex : activeIndex;
+
+    for (var i = 0; i < cards.length; i += 1) {
+      var isActive = i === activeIndex;
+      var isVisualActive = i === visualIndex;
+      cards[i].classList.toggle("is-selected", isActive);
+      cards[i].classList.toggle("is-focused", isVisualActive);
+      cards[i].setAttribute("aria-current", isActive ? "true" : "false");
+      cards[i].tabIndex = isActive ? 0 : -1;
+    }
+
+    blurOverlayState.track.classList.toggle("is-hovering-card", blurOverlayState.hoveredCardIndex > -1);
+  };
+
+  var announceSelectedCard = function () {
+    if (!blurOverlayState.status || !blurOverlayState.track) {
+      return;
+    }
+
+    var cards = blurOverlayState.track.children;
+    if (!cards.length) {
+      return;
+    }
+
+    var activeIndex = blurOverlayState.currentCardIndex;
+    if (activeIndex === blurOverlayState.lastAnnouncedIndex) {
+      return;
+    }
+
+    var card = cards[activeIndex];
+    var projectTitle = card ? card.getAttribute("data-project-title") || "Project" : "Project";
+    blurOverlayState.status.textContent =
+      projectTitle + " card " + (activeIndex + 1) + " of " + cards.length;
+    blurOverlayState.lastAnnouncedIndex = activeIndex;
+  };
+
+  var clearHoveredCardState = function () {
+    if (blurOverlayState.hoveredCardIndex === -1) {
+      return;
+    }
+    blurOverlayState.hoveredCardIndex = -1;
+    updateActiveCardState();
+  };
+
+  var setHoveredCardState = function (card) {
+    if (!blurOverlayState.track) {
+      return;
+    }
+
+    var cards = blurOverlayState.track.children;
+    var hoveredIndex = -1;
+    for (var i = 0; i < cards.length; i += 1) {
+      if (cards[i] === card) {
+        hoveredIndex = i;
+        break;
+      }
+    }
+    if (hoveredIndex === blurOverlayState.hoveredCardIndex) {
+      return;
+    }
+    blurOverlayState.hoveredCardIndex = hoveredIndex;
+    updateActiveCardState();
+  };
+
+  var setActiveCardIndex = function (activeIndex) {
+    if (!blurOverlayState.track) {
+      return;
+    }
+
+    var cards = blurOverlayState.track.children;
+    if (!cards.length) {
+      return;
+    }
+
+    var clamped = activeIndex;
+    if (clamped < 0) {
+      clamped = 0;
+    } else if (clamped > cards.length - 1) {
+      clamped = cards.length - 1;
+    }
+
+    blurOverlayState.currentCardIndex = clamped;
+    updateNavButtons();
+    updateActiveCardState();
+    announceSelectedCard();
   };
 
   var scrollToCardIndex = function (nextIndex, behavior) {
@@ -179,13 +359,22 @@
       clamped = cards.length - 1;
     }
 
-    blurOverlayState.prevButton.disabled = clamped <= 0;
-    blurOverlayState.nextButton.disabled = clamped >= cards.length - 1;
+    setActiveCardIndex(clamped);
 
-    blurOverlayState.track.scrollTo({
-      left: cards[clamped].offsetLeft,
-      behavior: behavior || "smooth",
-    });
+    var card = cards[clamped];
+    var trackRect = blurOverlayState.track.getBoundingClientRect();
+    var cardRect = card.getBoundingClientRect();
+    var overscan = 12;
+    var isFullyVisible =
+      cardRect.left >= trackRect.left + overscan && cardRect.right <= trackRect.right - overscan;
+
+    if (!isFullyVisible) {
+      card.scrollIntoView({
+        behavior: behavior || "smooth",
+        block: "nearest",
+        inline: "nearest",
+      });
+    }
   };
 
   var clamp = function (value, min, max) {
@@ -324,6 +513,7 @@
     }
 
     updateNavButtons();
+    updateActiveCardState();
   };
 
   var queueCarouselStatusUpdate = function () {
@@ -400,13 +590,19 @@
     blurOverlayState.track.innerHTML = "";
 
     for (var cardIndex = 0; cardIndex < HIGHLIGHT_CARD_COUNT; cardIndex += 1) {
+      var imageMeta = BOOSTER_PACK_IMAGES[cardIndex];
       blurOverlayState.track.appendChild(
-        createHighlightCard(projectTitle, cardIndex, HIGHLIGHT_CARD_COUNT)
+        createHighlightCard(projectTitle, cardIndex, HIGHLIGHT_CARD_COUNT, imageMeta)
       );
     }
 
     blurOverlayState.track.scrollTo({ left: 0, behavior: "auto" });
-    updateCarouselStatus();
+    blurOverlayState.currentCardIndex = 0;
+    blurOverlayState.lastAnnouncedIndex = -1;
+    blurOverlayState.hoveredCardIndex = -1;
+    blurOverlayState.hasPointerMovedInTrack = false;
+    clearHoveredCardState();
+    setActiveCardIndex(0);
   };
 
   var navigateTrackByCard = function (direction) {
@@ -414,7 +610,8 @@
       return;
     }
 
-    var currentIndex = getNearestCardIndex();
+    clearHoveredCardState();
+    var currentIndex = blurOverlayState.currentCardIndex;
     scrollToCardIndex(currentIndex + direction, "smooth");
   };
 
@@ -437,7 +634,7 @@
     blurOverlayState.overlay.classList.remove("is-opening");
     blurOverlayState.overlay.classList.remove("is-closing");
     blurOverlayState.overlay.classList.add("is-closing");
-    applySourceGeometry(blurOverlayState.overlay, blurOverlayState.sourceRect);
+    resetIdentityGeometry(blurOverlayState.overlay);
     blurOverlayState.overlay.setAttribute("aria-hidden", "true");
     unlockPageScroll();
     setSiblingsInertState(false);
@@ -499,6 +696,18 @@
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       navigateTrackByCard(-1);
+      return;
+    }
+
+    if (event.key === "Home") {
+      event.preventDefault();
+      navigateTrackByCard(-HIGHLIGHT_CARD_COUNT);
+      return;
+    }
+
+    if (event.key === "End") {
+      event.preventDefault();
+      navigateTrackByCard(HIGHLIGHT_CARD_COUNT);
     }
   };
 
@@ -512,6 +721,7 @@
     overlay.setAttribute("aria-hidden", "true");
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-roledescription", "carousel dialog");
     overlay.hidden = true;
 
     var closeButton = document.createElement("button");
@@ -531,7 +741,11 @@
 
     var track = document.createElement("div");
     track.className = "depth-blur-overlay-track";
+    track.id = "depthBlurOverlayTrack";
+    track.setAttribute("role", "group");
+    track.setAttribute("aria-roledescription", "carousel");
     track.setAttribute("aria-label", "Highlights carousel");
+    track.setAttribute("aria-describedby", "depthBlurOverlayInstructions");
 
     var nav = document.createElement("div");
     nav.className = "depth-blur-overlay-nav";
@@ -540,6 +754,7 @@
     prevButton.type = "button";
     prevButton.className = "depth-blur-overlay-nav-button";
     prevButton.setAttribute("aria-label", "Previous highlight card");
+    prevButton.setAttribute("aria-controls", track.id);
     prevButton.textContent = "\u2039";
     prevButton.style.setProperty("--nav-button-index", "0");
 
@@ -547,6 +762,7 @@
     nextButton.type = "button";
     nextButton.className = "depth-blur-overlay-nav-button";
     nextButton.setAttribute("aria-label", "Next highlight card");
+    nextButton.setAttribute("aria-controls", track.id);
     nextButton.textContent = "\u203a";
     nextButton.style.setProperty("--nav-button-index", "1");
 
@@ -557,6 +773,17 @@
     content.appendChild(nav);
     overlay.appendChild(title);
     overlay.appendChild(content);
+    var status = document.createElement("p");
+    status.className = "sr-only";
+    status.setAttribute("aria-live", "polite");
+    status.setAttribute("aria-atomic", "true");
+    overlay.appendChild(status);
+    var instructions = document.createElement("p");
+    instructions.className = "sr-only";
+    instructions.id = "depthBlurOverlayInstructions";
+    instructions.textContent =
+      "Use left and right arrow keys to move between cards. Press Home for the first card and End for the last card.";
+    overlay.appendChild(instructions);
     overlay.appendChild(closeButton);
     document.body.appendChild(overlay);
 
@@ -582,6 +809,29 @@
     });
 
     track.addEventListener("scroll", queueCarouselStatusUpdate, { passive: true });
+    track.addEventListener("pointermove", function (event) {
+      if (event.pointerType && event.pointerType !== "mouse") {
+        return;
+      }
+      blurOverlayState.hasPointerMovedInTrack = true;
+    });
+    track.addEventListener("pointerover", function (event) {
+      if (!blurOverlayState.hasPointerMovedInTrack) {
+        return;
+      }
+
+      var hoveredCard =
+        event.target && typeof event.target.closest === "function"
+          ? event.target.closest(".depth-highlight-card")
+          : null;
+
+      if (!hoveredCard || !track.contains(hoveredCard)) {
+        return;
+      }
+
+      setHoveredCardState(hoveredCard);
+    });
+    track.addEventListener("pointerleave", clearHoveredCardState);
     track.addEventListener("click", function (event) {
       if (event.target === track) {
         closeBlurOverlay();
@@ -606,6 +856,7 @@
     blurOverlayState.nextButton = nextButton;
     blurOverlayState.title = title;
     blurOverlayState.track = track;
+    blurOverlayState.status = status;
     return overlay;
   };
 
