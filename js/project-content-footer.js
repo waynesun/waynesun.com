@@ -873,6 +873,9 @@
       if (event.button !== 0) {
         return;
       }
+      if (event.pointerType !== "mouse") {
+        return;
+      }
 
       blurOverlayState.dragPointerId = event.pointerId;
       blurOverlayState.dragStartX = event.clientX;
@@ -890,6 +893,9 @@
     });
     track.addEventListener("pointermove", function (event) {
       if (blurOverlayState.dragPointerId !== event.pointerId) {
+        return;
+      }
+      if (event.pointerType !== "mouse") {
         return;
       }
 
