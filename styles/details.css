@@ -282,20 +282,26 @@
 }
 
 .bio-resume-cta {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
   margin-top: 12px;
   color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-decoration: none;
+  width: max-content;
+  max-width: 100%;
 }
 
 .bio-resume-cta:hover,
 .bio-resume-cta:focus-visible {
   color: inherit;
+  text-decoration: none;
+}
+
+.bio-resume-link-text {
+  text-decoration: underline;
   text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .bio-resume-badge {
