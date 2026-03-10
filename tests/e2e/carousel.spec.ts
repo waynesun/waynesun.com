@@ -61,7 +61,7 @@ test("selected index persists when card scrolls out of initial viewport", async 
   await expect.poll(async () => getIndices(page)).toEqual({ selected: 4, focused: 4 });
 });
 
-test("selected index persists through mouse wheel scrolling", async ({ page }) => {
+test("horizontal wheel scrolling updates selected card continuously", async ({ page }) => {
   await openBoosterModal(page);
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
@@ -71,10 +71,15 @@ test("selected index persists through mouse wheel scrolling", async ({ page }) =
   const box = await track.boundingBox();
   if (box) {
     await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
-    await page.mouse.wheel(420, 0);
+    await page.mouse.wheel(520, 0);
   }
 
-  await expect.poll(async () => getIndices(page)).toEqual({ selected: 2, focused: 2 });
+  await expect
+    .poll(async () => {
+      const { selected } = await getIndices(page);
+      return selected;
+    })
+    .toBeGreaterThan(2);
 });
 
 test("selected index persists through drag scrolling", async ({ page }) => {
@@ -116,4 +121,90 @@ test("tab order is deterministic across selected card, nav controls, and close",
 
   await page.keyboard.press("Shift+Tab");
   await expect(page.locator(".depth-blur-overlay-close")).toBeFocused();
+});
+
+test("arrow keys clamp at bounds and never skip order", async ({ page }) => {
+  await openBoosterModal(page);
+
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(async () => getIndices(page)).toEqual({ selected: 0, focused: 0 });
+
+  for (let i = 0; i < 10; i += 1) {
+    await page.keyboard.press("ArrowRight");
+  }
+  await expect.poll(async () => getIndices(page)).toEqual({ selected: 5, focused: 5 });
+
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(async () => getIndices(page)).toEqual({ selected: 5, focused: 5 });
+});
+
+test("rapid directional input keeps deterministic selected index", async ({ page }) => {
+  await openBoosterModal(page);
+
+  const sequence = [
+    "ArrowRight",
+    "ArrowRight",
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowRight",
+    "ArrowRight",
+    "ArrowLeft",
+    "ArrowLeft",
+    "ArrowRight",
+  ] as const;
+
+  let expected = 0;
+  for (const key of sequence) {
+    if (key === "ArrowRight") {
+      expected = Math.min(5, expected + 1);
+    } else {
+      expected = Math.max(0, expected - 1);
+    }
+    await page.keyboard.press(key);
+    await expect.poll(async () => getIndices(page)).toEqual({ selected: expected, focused: expected });
+  }
+});
+
+test("vertical wheel does not remap to horizontal carousel movement", async ({ page }) => {
+  await openBoosterModal(page);
+  await expect.poll(async () => getIndices(page)).toEqual({ selected: 0, focused: 0 });
+
+  const track = page.locator(".depth-blur-overlay-track");
+  const box = await track.boundingBox();
+  if (box) {
+    await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
+    await page.mouse.wheel(0, 520);
+  }
+
+  await expect.poll(async () => getIndices(page)).toEqual({ selected: 0, focused: 0 });
+});
+
+test("closing and reopening resets to first selected card", async ({ page }) => {
+  await openBoosterModal(page);
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(async () => getIndices(page)).toEqual({ selected: 2, focused: 2 });
+
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".depth-blur-overlay")).not.toHaveClass(/is-open/);
+
+  await page.getByRole("button", { name: /open booster pack/i }).first().click();
+  await expect(page.locator(".depth-blur-overlay")).toHaveClass(/is-open/);
+  await expect.poll(async () => getIndices(page)).toEqual({ selected: 0, focused: 0 });
+});
+
+test("touch pointer does not activate desktop drag mode", async ({ page }) => {
+  await openBoosterModal(page);
+  const track = page.locator(".depth-blur-overlay-track");
+
+  await track.dispatchEvent("pointerdown", {
+    button: 0,
+    pointerId: 11,
+    pointerType: "touch",
+    clientX: 320,
+    clientY: 320,
+    isPrimary: true,
+  });
+
+  await expect(track).not.toHaveClass(/is-dragging/);
 });

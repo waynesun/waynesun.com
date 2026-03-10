@@ -68,6 +68,8 @@
     dragStartX: 0,
     dragStartScrollLeft: 0,
     didTrackDrag: false,
+    suppressScrollSync: false,
+    suppressScrollSyncTimer: 0,
   };
 
   var disabledActionTooltipState = {
@@ -356,6 +358,96 @@
     announceSelectedCard();
   };
 
+  var getTrackPaddingLeft = function () {
+    if (!blurOverlayState.track) {
+      return 0;
+    }
+
+    var computedTrackStyle = window.getComputedStyle(blurOverlayState.track);
+    return parseFloat(computedTrackStyle.paddingLeft || "0") || 0;
+  };
+
+  var getCardScrollLeft = function (card) {
+    if (!card) {
+      return 0;
+    }
+
+    return Math.max(0, card.offsetLeft - getTrackPaddingLeft());
+  };
+
+  var findNearestCardIndexFromScroll = function () {
+    if (!blurOverlayState.track) {
+      return 0;
+    }
+
+    var cards = blurOverlayState.track.children;
+    if (!cards.length) {
+      return 0;
+    }
+
+    var currentLeft = blurOverlayState.track.scrollLeft;
+    var nearestIndex = 0;
+    var nearestDistance = Infinity;
+
+    for (var i = 0; i < cards.length; i += 1) {
+      var candidateLeft = getCardScrollLeft(cards[i]);
+      var distance = Math.abs(candidateLeft - currentLeft);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = i;
+      }
+    }
+
+    return nearestIndex;
+  };
+
+  var syncSelectedIndexFromScroll = function () {
+    if (!blurOverlayState.track) {
+      return;
+    }
+    if (blurOverlayState.suppressScrollSync) {
+      updateNavButtons();
+      updateActiveCardState();
+      return;
+    }
+
+    var cards = blurOverlayState.track.children;
+    if (!cards.length) {
+      return;
+    }
+
+    var nearestIndex = findNearestCardIndexFromScroll();
+    if (nearestIndex !== blurOverlayState.currentCardIndex) {
+      setActiveCardIndex(nearestIndex);
+      focusCardByIndex(nearestIndex);
+      return;
+    }
+
+    updateNavButtons();
+    updateActiveCardState();
+  };
+
+  var suppressScrollSyncFor = function (durationMs) {
+    blurOverlayState.suppressScrollSync = true;
+
+    if (blurOverlayState.suppressScrollSyncTimer) {
+      window.clearTimeout(blurOverlayState.suppressScrollSyncTimer);
+    }
+
+    blurOverlayState.suppressScrollSyncTimer = window.setTimeout(function () {
+      blurOverlayState.suppressScrollSync = false;
+      blurOverlayState.suppressScrollSyncTimer = 0;
+    }, durationMs || 160);
+  };
+
+  var clearScrollSyncSuppression = function () {
+    if (blurOverlayState.suppressScrollSyncTimer) {
+      window.clearTimeout(blurOverlayState.suppressScrollSyncTimer);
+      blurOverlayState.suppressScrollSyncTimer = 0;
+    }
+    blurOverlayState.suppressScrollSync = false;
+  };
+
   var scrollToCardIndex = function (nextIndex, behavior, shouldFocusCard) {
     if (!blurOverlayState.track) {
       return;
@@ -376,17 +468,15 @@
     setActiveCardIndex(clamped);
 
     var card = cards[clamped];
-    var trackRect = blurOverlayState.track.getBoundingClientRect();
-    var cardRect = card.getBoundingClientRect();
-    var overscan = 12;
-    var isFullyVisible =
-      cardRect.left >= trackRect.left + overscan && cardRect.right <= trackRect.right - overscan;
-
-    if (!isFullyVisible) {
-      card.scrollIntoView({
-        behavior: behavior || "smooth",
-        block: "nearest",
-        inline: "nearest",
+    var targetLeft = getCardScrollLeft(card);
+    suppressScrollSyncFor(220);
+    if ((behavior || "auto") === "auto") {
+      // Arrow/home/end and button nav should advance exactly one card without smooth lag.
+      blurOverlayState.track.scrollLeft = targetLeft;
+    } else {
+      blurOverlayState.track.scrollTo({
+        left: targetLeft,
+        behavior: behavior,
       });
     }
 
@@ -530,8 +620,7 @@
       return;
     }
 
-    updateNavButtons();
-    updateActiveCardState();
+    syncSelectedIndexFromScroll();
   };
 
   var queueCarouselStatusUpdate = function () {
@@ -646,6 +735,7 @@
     }
 
     blurOverlayState.track.scrollTo({ left: 0, behavior: "auto" });
+    suppressScrollSyncFor(260);
     blurOverlayState.currentCardIndex = 0;
     blurOverlayState.lastAnnouncedIndex = -1;
     setActiveCardIndex(0);
@@ -657,7 +747,7 @@
     }
 
     var currentIndex = blurOverlayState.currentCardIndex;
-    scrollToCardIndex(currentIndex + direction, "smooth", shouldFocusCard);
+    scrollToCardIndex(currentIndex + direction, "auto", shouldFocusCard);
   };
 
   var closeBlurOverlay = function () {
@@ -696,6 +786,11 @@
       window.cancelAnimationFrame(blurOverlayState.scrollRaf);
       blurOverlayState.scrollRaf = 0;
     }
+    if (blurOverlayState.suppressScrollSyncTimer) {
+      window.clearTimeout(blurOverlayState.suppressScrollSyncTimer);
+      blurOverlayState.suppressScrollSyncTimer = 0;
+    }
+    blurOverlayState.suppressScrollSync = false;
 
     var returnTarget = blurOverlayState.activeTrigger || blurOverlayState.previousFocus;
     if (returnTarget && typeof returnTarget.focus === "function") {
@@ -876,6 +971,7 @@
       if (event.pointerType !== "mouse") {
         return;
       }
+      clearScrollSyncSuppression();
 
       blurOverlayState.dragPointerId = event.pointerId;
       blurOverlayState.dragStartX = event.clientX;
@@ -891,6 +987,14 @@
         }
       }
     });
+    track.addEventListener(
+      "wheel",
+      function () {
+        // User-initiated wheel interaction should always drive the selected card immediately.
+        clearScrollSyncSuppression();
+      },
+      { passive: true }
+    );
     track.addEventListener("pointermove", function (event) {
       if (blurOverlayState.dragPointerId !== event.pointerId) {
         return;
@@ -947,10 +1051,10 @@
       }
     });
     prevButton.addEventListener("click", function () {
-      navigateTrackByCard(-1, false);
+      navigateTrackByCard(-1, true);
     });
     nextButton.addEventListener("click", function () {
-      navigateTrackByCard(1, false);
+      navigateTrackByCard(1, true);
     });
     closeButton.addEventListener("click", closeBlurOverlay);
 
