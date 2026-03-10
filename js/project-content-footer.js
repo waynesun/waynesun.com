@@ -63,9 +63,11 @@
     scrollLockPaddingRight: "",
     sourceRect: null,
     currentCardIndex: 0,
-    hoveredCardIndex: -1,
     lastAnnouncedIndex: -1,
-    hasPointerMovedInTrack: false,
+    dragPointerId: null,
+    dragStartX: 0,
+    dragStartScrollLeft: 0,
+    didTrackDrag: false,
   };
 
   var disabledActionTooltipState = {
@@ -254,19 +256,13 @@
     }
 
     var activeIndex = blurOverlayState.currentCardIndex;
-    var visualIndex =
-      blurOverlayState.hoveredCardIndex > -1 ? blurOverlayState.hoveredCardIndex : activeIndex;
 
     for (var i = 0; i < cards.length; i += 1) {
       var isActive = i === activeIndex;
-      var isVisualActive = i === visualIndex;
       cards[i].classList.toggle("is-selected", isActive);
-      cards[i].classList.toggle("is-focused", isVisualActive);
       cards[i].setAttribute("aria-current", isActive ? "true" : "false");
       cards[i].tabIndex = isActive ? 0 : -1;
     }
-
-    blurOverlayState.track.classList.toggle("is-hovering-card", blurOverlayState.hoveredCardIndex > -1);
   };
 
   var announceSelectedCard = function () {
@@ -291,32 +287,50 @@
     blurOverlayState.lastAnnouncedIndex = activeIndex;
   };
 
-  var clearHoveredCardState = function () {
-    if (blurOverlayState.hoveredCardIndex === -1) {
-      return;
-    }
-    blurOverlayState.hoveredCardIndex = -1;
-    updateActiveCardState();
-  };
-
-  var setHoveredCardState = function (card) {
+  var focusCardByIndex = function (index) {
     if (!blurOverlayState.track) {
       return;
     }
 
     var cards = blurOverlayState.track.children;
-    var hoveredIndex = -1;
-    for (var i = 0; i < cards.length; i += 1) {
-      if (cards[i] === card) {
-        hoveredIndex = i;
-        break;
-      }
-    }
-    if (hoveredIndex === blurOverlayState.hoveredCardIndex) {
+    if (!cards.length) {
       return;
     }
-    blurOverlayState.hoveredCardIndex = hoveredIndex;
-    updateActiveCardState();
+
+    if (index < 0 || index > cards.length - 1) {
+      return;
+    }
+
+    var target = cards[index];
+    if (!target || typeof target.focus !== "function") {
+      return;
+    }
+
+    try {
+      target.focus({ preventScroll: true });
+    } catch (error) {
+      target.focus();
+    }
+  };
+
+  var isEditableElement = function (element) {
+    if (!element || typeof element.matches !== "function") {
+      return false;
+    }
+
+    return (
+      element.matches("input, textarea, select") ||
+      element.isContentEditable === true
+    );
+  };
+
+  var isInOverlayContext = function () {
+    if (!blurOverlayState.overlay) {
+      return false;
+    }
+
+    var active = document.activeElement;
+    return Boolean(active && blurOverlayState.overlay.contains(active));
   };
 
   var setActiveCardIndex = function (activeIndex) {
@@ -342,7 +356,7 @@
     announceSelectedCard();
   };
 
-  var scrollToCardIndex = function (nextIndex, behavior) {
+  var scrollToCardIndex = function (nextIndex, behavior, shouldFocusCard) {
     if (!blurOverlayState.track) {
       return;
     }
@@ -374,6 +388,10 @@
         block: "nearest",
         inline: "nearest",
       });
+    }
+
+    if (shouldFocusCard) {
+      focusCardByIndex(clamped);
     }
   };
 
@@ -558,26 +576,57 @@
       return;
     }
 
-    var focusables = getFocusableElements(blurOverlayState.overlay);
+    var orderedFocusables = [];
+    if (blurOverlayState.track) {
+      var cards = blurOverlayState.track.children;
+      if (cards.length && blurOverlayState.currentCardIndex >= 0) {
+        orderedFocusables.push(cards[blurOverlayState.currentCardIndex]);
+      }
+    }
+    if (blurOverlayState.prevButton && !blurOverlayState.prevButton.disabled) {
+      orderedFocusables.push(blurOverlayState.prevButton);
+    }
+    if (blurOverlayState.nextButton && !blurOverlayState.nextButton.disabled) {
+      orderedFocusables.push(blurOverlayState.nextButton);
+    }
+    if (blurOverlayState.closeButton) {
+      orderedFocusables.push(blurOverlayState.closeButton);
+    }
+
+    var focusables = [];
+    for (var i = 0; i < orderedFocusables.length; i += 1) {
+      var candidate = orderedFocusables[i];
+      if (!candidate || candidate.disabled || !blurOverlayState.overlay.contains(candidate)) {
+        continue;
+      }
+      if (focusables.indexOf(candidate) === -1) {
+        focusables.push(candidate);
+      }
+    }
+
+    if (!focusables.length) {
+      focusables = Array.from(getFocusableElements(blurOverlayState.overlay));
+    }
+
     if (!focusables.length) {
       event.preventDefault();
       return;
     }
 
-    var first = focusables[0];
-    var last = focusables[focusables.length - 1];
     var current = document.activeElement;
+    var currentIndex = focusables.indexOf(current);
+    var targetIndex = 0;
 
-    if (event.shiftKey && current === first) {
-      event.preventDefault();
-      last.focus();
-      return;
+    if (currentIndex < 0) {
+      targetIndex = event.shiftKey ? focusables.length - 1 : 0;
+    } else if (event.shiftKey) {
+      targetIndex = currentIndex <= 0 ? focusables.length - 1 : currentIndex - 1;
+    } else {
+      targetIndex = currentIndex >= focusables.length - 1 ? 0 : currentIndex + 1;
     }
 
-    if (!event.shiftKey && current === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    event.preventDefault();
+    focusables[targetIndex].focus();
   };
 
   var renderProjectHighlights = function (project) {
@@ -599,20 +648,16 @@
     blurOverlayState.track.scrollTo({ left: 0, behavior: "auto" });
     blurOverlayState.currentCardIndex = 0;
     blurOverlayState.lastAnnouncedIndex = -1;
-    blurOverlayState.hoveredCardIndex = -1;
-    blurOverlayState.hasPointerMovedInTrack = false;
-    clearHoveredCardState();
     setActiveCardIndex(0);
   };
 
-  var navigateTrackByCard = function (direction) {
+  var navigateTrackByCard = function (direction, shouldFocusCard) {
     if (!blurOverlayState.track || !blurOverlayState.isOpen) {
       return;
     }
 
-    clearHoveredCardState();
     var currentIndex = blurOverlayState.currentCardIndex;
-    scrollToCardIndex(currentIndex + direction, "smooth");
+    scrollToCardIndex(currentIndex + direction, "smooth", shouldFocusCard);
   };
 
   var closeBlurOverlay = function () {
@@ -682,32 +727,47 @@
       return;
     }
 
+    var activeElement = document.activeElement;
+    var hasOverlayFocus = isInOverlayContext();
+    var isEditableInOverlay =
+      Boolean(activeElement) &&
+      blurOverlayState.overlay &&
+      blurOverlayState.overlay.contains(activeElement) &&
+      isEditableElement(activeElement);
+
+    if (isEditableInOverlay) {
+      return;
+    }
+
     if (event.key === "Tab") {
+      if (!hasOverlayFocus) {
+        return;
+      }
       trapFocusInOverlay(event);
       return;
     }
 
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      navigateTrackByCard(1);
+      navigateTrackByCard(1, true);
       return;
     }
 
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      navigateTrackByCard(-1);
+      navigateTrackByCard(-1, true);
       return;
     }
 
     if (event.key === "Home") {
       event.preventDefault();
-      navigateTrackByCard(-HIGHLIGHT_CARD_COUNT);
+      navigateTrackByCard(-HIGHLIGHT_CARD_COUNT, true);
       return;
     }
 
     if (event.key === "End") {
       event.preventDefault();
-      navigateTrackByCard(HIGHLIGHT_CARD_COUNT);
+      navigateTrackByCard(HIGHLIGHT_CARD_COUNT, true);
     }
   };
 
@@ -734,7 +794,7 @@
     content.className = "depth-blur-overlay-content";
 
     var title = document.createElement("p");
-    title.className = "depth-blur-overlay-title";
+    title.className = "depth-blur-overlay-title sr-only";
     title.id = "depthBlurOverlayTitle";
     title.textContent = "Untitled Project";
     overlay.setAttribute("aria-labelledby", title.id);
@@ -809,30 +869,68 @@
     });
 
     track.addEventListener("scroll", queueCarouselStatusUpdate, { passive: true });
+    track.addEventListener("pointerdown", function (event) {
+      if (event.button !== 0) {
+        return;
+      }
+
+      blurOverlayState.dragPointerId = event.pointerId;
+      blurOverlayState.dragStartX = event.clientX;
+      blurOverlayState.dragStartScrollLeft = track.scrollLeft;
+      blurOverlayState.didTrackDrag = false;
+      track.classList.add("is-dragging");
+
+      if (typeof track.setPointerCapture === "function") {
+        try {
+          track.setPointerCapture(event.pointerId);
+        } catch (error) {
+          // No-op: pointer capture can fail on some browsers for non-primary pointers.
+        }
+      }
+    });
     track.addEventListener("pointermove", function (event) {
-      if (event.pointerType && event.pointerType !== "mouse") {
+      if (blurOverlayState.dragPointerId !== event.pointerId) {
         return;
       }
-      blurOverlayState.hasPointerMovedInTrack = true;
+
+      var deltaX = event.clientX - blurOverlayState.dragStartX;
+      if (Math.abs(deltaX) > 3) {
+        blurOverlayState.didTrackDrag = true;
+      }
+
+      track.scrollLeft = blurOverlayState.dragStartScrollLeft - deltaX;
+      if (blurOverlayState.didTrackDrag) {
+        event.preventDefault();
+      }
     });
-    track.addEventListener("pointerover", function (event) {
-      if (!blurOverlayState.hasPointerMovedInTrack) {
+    var onTrackPointerRelease = function (event) {
+      if (blurOverlayState.dragPointerId !== event.pointerId) {
         return;
       }
 
-      var hoveredCard =
-        event.target && typeof event.target.closest === "function"
-          ? event.target.closest(".depth-highlight-card")
-          : null;
-
-      if (!hoveredCard || !track.contains(hoveredCard)) {
-        return;
+      if (typeof track.releasePointerCapture === "function") {
+        try {
+          track.releasePointerCapture(event.pointerId);
+        } catch (error) {
+          // No-op: release can throw if capture was not active.
+        }
       }
 
-      setHoveredCardState(hoveredCard);
-    });
-    track.addEventListener("pointerleave", clearHoveredCardState);
+      blurOverlayState.dragPointerId = null;
+      blurOverlayState.dragStartX = 0;
+      blurOverlayState.dragStartScrollLeft = 0;
+      track.classList.remove("is-dragging");
+    };
+    track.addEventListener("pointerup", onTrackPointerRelease);
+    track.addEventListener("pointercancel", onTrackPointerRelease);
     track.addEventListener("click", function (event) {
+      if (blurOverlayState.didTrackDrag) {
+        blurOverlayState.didTrackDrag = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+
       if (event.target === track) {
         closeBlurOverlay();
       }
@@ -843,10 +941,10 @@
       }
     });
     prevButton.addEventListener("click", function () {
-      navigateTrackByCard(-1);
+      navigateTrackByCard(-1, false);
     });
     nextButton.addEventListener("click", function () {
-      navigateTrackByCard(1);
+      navigateTrackByCard(1, false);
     });
     closeButton.addEventListener("click", closeBlurOverlay);
 
@@ -905,9 +1003,7 @@
 
     blurOverlayState.activeTrigger = triggerButton;
 
-    if (blurOverlayState.closeButton) {
-      blurOverlayState.closeButton.focus();
-    }
+    focusCardByIndex(blurOverlayState.currentCardIndex);
   };
 
   var getProjectUrl = function (project) {

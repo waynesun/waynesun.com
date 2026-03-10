@@ -2261,30 +2261,23 @@ body.is-depth-blur-open {
   transform-origin: var(--card-enter-origin-x) var(--card-enter-origin-y);
   opacity: 0;
   backface-visibility: hidden;
-  scale: 1;
-  transition: scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  will-change: transform, opacity, scale;
+  will-change: transform, opacity;
   cursor: default;
 }
 
 .depth-highlight-card.is-selected,
 .depth-highlight-card:focus-visible {
-  border-color: var(--color-border-accent-brand);
+  border-color: transparent;
+  box-shadow:
+    inset 0 0 0 4px #ffffff,
+    inset 0 0 0 6px rgba(0, 0, 0, 0.42);
   outline: none;
-}
-
-.depth-blur-overlay-track.is-hovering-card .depth-highlight-card.is-selected:not(.is-focused) {
-  border-color: rgba(235, 181, 10, 0.4);
 }
 
 .depth-highlight-card-inner {
   width: 100%;
   height: 100%;
   position: relative;
-}
-
-.depth-highlight-card.is-focused {
-  scale: 1.05;
 }
 
 .depth-highlight-card-picture {
@@ -2317,6 +2310,11 @@ body.is-depth-blur-open {
   gap: 2px;
   padding: var(--highlight-card-pad-top) var(--highlight-card-pad-inline) var(--highlight-card-pad-bottom);
   background: linear-gradient(180deg, rgba(245, 245, 245, 0.92) 0%, rgba(245, 245, 245, 0) 100%);
+}
+
+.depth-blur-overlay-track.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .depth-highlight-card-copy--bottom {
@@ -2474,10 +2472,21 @@ body.is-depth-blur-open {
 
 @media (max-width: 760px) {
   .depth-blur-overlay {
-    --highlight-card-width: min(72vw, 320px);
-    --highlight-track-gap: 16px;
+    --highlight-card-width: min(84vw, 380px);
+    --highlight-track-gap: 12px;
     --highlight-focus-overscan: 10px;
-    --highlight-grid-inset: 16px;
+    --highlight-grid-inset: 12px;
+  }
+
+  .depth-blur-overlay-content {
+    gap: 12px;
+  }
+
+  .depth-blur-overlay-track {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-top: -20px;
+    margin-bottom: -20px;
   }
 
   .project-copy-footer {
@@ -3008,12 +3017,7 @@ body.is-depth-blur-open {
   .depth-highlight-card {
     transform: none;
     opacity: 1;
-    scale: 1;
     transition: none;
-  }
-
-  .depth-highlight-card.is-focused {
-    scale: 1;
   }
 
   .scroll-prompt-arrow {
