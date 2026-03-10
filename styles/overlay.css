@@ -493,8 +493,12 @@ body.is-depth-blur-open {
 }
 
 .depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-close {
-  animation: depthCloseButtonSpin 680ms linear both;
+  animation: depthCloseButtonSpinIn 680ms linear both;
   animation-delay: 0s;
+}
+
+.depth-blur-overlay.is-closing .depth-blur-overlay-close {
+  animation: depthCloseButtonSpinOut 260ms linear both;
 }
 
 .depth-blur-overlay-close-icon {
@@ -506,7 +510,11 @@ body.is-depth-blur-open {
 }
 
 .depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-close-icon {
-  animation: depthCloseIconSpring 320ms linear both;
+  animation: depthCloseIconSpringIn 320ms linear both;
+}
+
+.depth-blur-overlay.is-closing .depth-blur-overlay-close-icon {
+  animation: depthCloseIconSpringOut 200ms linear both;
 }
 
 .depth-blur-overlay.is-open:not(.is-closing):not(.is-opening) .depth-blur-overlay-close:hover,
@@ -525,26 +533,37 @@ body.is-depth-blur-open {
   transform: translateX(-50%) scale(0.94);
 }
 
-@keyframes depthCloseButtonSpin {
+@keyframes depthCloseButtonSpinIn {
   0% {
     transform: translateX(-50%) rotate(-456deg);
-    opacity: 0;
   }
   60% {
     transform: translateX(-50%) rotate(-137deg);
-    opacity: 1;
   }
   84% {
     transform: translateX(-50%) rotate(-28deg);
-    opacity: 1;
   }
   100% {
     transform: translateX(-50%) rotate(0deg);
-    opacity: 1;
   }
 }
 
-@keyframes depthCloseIconSpring {
+@keyframes depthCloseButtonSpinOut {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  60% {
+    transform: translateX(-50%) rotate(-137deg);
+  }
+  84% {
+    transform: translateX(-50%) rotate(-28deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(-456deg);
+  }
+}
+
+@keyframes depthCloseIconSpringIn {
   0% {
     transform: scale(0);
   }
@@ -559,11 +578,30 @@ body.is-depth-blur-open {
   }
 }
 
+@keyframes depthCloseIconSpringOut {
+  0% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(0.96);
+  }
+  32% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-close {
     animation: none;
     transform: translateX(-50%) scale(1);
     opacity: 1;
+  }
+
+  .depth-blur-overlay.is-closing .depth-blur-overlay-close {
+    animation: none;
   }
 
   .depth-blur-overlay-close,
@@ -574,6 +612,10 @@ body.is-depth-blur-open {
   .depth-blur-overlay.is-open:not(.is-closing) .depth-blur-overlay-close-icon {
     animation: none;
     transform: scale(1);
+  }
+
+  .depth-blur-overlay.is-closing .depth-blur-overlay-close-icon {
+    animation: none;
   }
 }
 
