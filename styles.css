@@ -1985,6 +1985,18 @@ body.is-depth-blur-open {
   inset: 0;
   z-index: 140;
   --highlight-card-width: clamp(208px, 28vw, 332px);
+  --highlight-card-pad-inline: clamp(14px, calc(var(--highlight-card-width) * 0.072), 24px);
+  --highlight-card-pad-top: clamp(14px, calc(var(--highlight-card-width) * 0.06), 20px);
+  --highlight-card-pad-bottom: clamp(14px, calc(var(--highlight-card-width) * 0.072), 24px);
+  --highlight-card-eyebrow-size: clamp(10px, calc(var(--highlight-card-width) * 0.033), 11px);
+  --highlight-card-headline-size: clamp(17px, calc(var(--highlight-card-width) * 0.063), 21px);
+  --highlight-card-footer-size: clamp(12px, calc(var(--highlight-card-width) * 0.042), 14px);
+  --highlight-card-tight-leading: clamp(18px, calc(var(--highlight-card-width) * 0.066), 22px);
+  --highlight-card-headline-leading: clamp(
+    1.12,
+    calc(1.12 + ((var(--highlight-card-width) - 208px) / 124px) * 0.08),
+    1.2
+  );
   --highlight-track-gap: 24px;
   --highlight-focus-overscan: 12px;
   --highlight-grid-inset: max(16px, calc((100vw - min(var(--content-max-width), calc(100vw - 40px))) / 2));
@@ -2303,41 +2315,43 @@ body.is-depth-blur-open {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 20px 24px 24px;
+  padding: var(--highlight-card-pad-top) var(--highlight-card-pad-inline) var(--highlight-card-pad-bottom);
   background: linear-gradient(180deg, rgba(245, 245, 245, 0.92) 0%, rgba(245, 245, 245, 0) 100%);
 }
 
 .depth-highlight-card-copy--bottom {
   bottom: 0;
-  padding: 24px 24px 16px;
+  padding: var(--highlight-card-pad-bottom) var(--highlight-card-pad-inline) clamp(12px, calc(var(--highlight-card-width) * 0.048), 16px);
   background: linear-gradient(0deg, rgba(245, 245, 245, 0.92) 0%, rgba(245, 245, 245, 0) 100%);
 }
 
 .depth-highlight-card-eyebrow {
   margin: 0;
   font-family: "Fragment Mono", monospace;
-  font-size: 11px;
+  font-size: var(--highlight-card-eyebrow-size);
   font-weight: 400;
-  line-height: 22px;
+  line-height: var(--highlight-card-tight-leading);
   letter-spacing: -0.22px;
 }
 
 .depth-highlight-card-headline {
   margin: 0;
   font-family: "Inter", sans-serif;
-  font-size: 21px;
+  font-size: var(--highlight-card-headline-size);
   font-weight: 600;
-  line-height: normal;
+  line-height: var(--highlight-card-headline-leading);
   letter-spacing: -0.21px;
+  text-wrap: balance;
 }
 
 .depth-highlight-card-footer {
   margin: 0;
   font-family: "Fragment Mono", monospace;
-  font-size: 14px;
+  font-size: var(--highlight-card-footer-size);
   font-weight: 400;
-  line-height: 22px;
+  line-height: var(--highlight-card-tight-leading);
   letter-spacing: -0.28px;
+  overflow-wrap: anywhere;
 }
 
 .depth-highlight-card--dark {
